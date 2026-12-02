@@ -31,7 +31,8 @@ h1{font:700 42px/1.1 Caveat,cursive;margin:16px 0 8px}
 .opt{text-align:left;font:600 17px Karla,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--acc)}
 .opt.sel{border-color:var(--acc);background:#fff1e8}
-.opt.idk{color:#8a7f9a;font-weight:400}
+.idkbtn{margin-top:22px;background:#f3e3dc;border:0;border-radius:999px;padding:9px 20px;font:600 15px Karla,sans-serif;color:var(--ink);cursor:pointer}
+.idkbtn:hover,.idkbtn.sel{background:var(--yel)}
 form{display:grid;gap:10px;margin-top:14px}
 input[type=text],input[type=email]{font:inherit;padding:13px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink)}
 input:focus{outline:none;border-color:var(--acc)}
@@ -63,6 +64,7 @@ label.ck a{color:inherit}
     <div class="bar"><i id="prog"></i></div>
     <p class="q" id="q"></p>
     <div class="opts" id="opts"></div>
+    <div class="center"><button class="idkbtn" id="idk">Non lo so 🤷</button></div>
   </section>
 
   <section id="end" class="hide">
@@ -126,13 +128,16 @@ function render() {
   $('#back').disabled = i === 0;
   $('#q').innerHTML = text.replace('___', '<span class="gap"></span>');
   const box = $('#opts'); box.innerHTML = '';
-  [...order[i], IDK].forEach(o => {
+  order[i].forEach(o => {
     const btn = document.createElement('button');
-    btn.className = 'opt' + (o === IDK ? ' idk' : '') + (ans[i] === o ? ' sel' : '');
+    btn.className = 'opt' + (ans[i] === o ? ' sel' : '');
     btn.textContent = o;
     btn.onclick = () => { ans[i] = o; btn.classList.add('sel'); setTimeout(next, 220); };
     box.appendChild(btn);
   });
+  const idk = $('#idk');
+  idk.classList.toggle('sel', ans[i] === IDK);
+  idk.onclick = () => { ans[i] = IDK; idk.classList.add('sel'); setTimeout(next, 220); };
 }
 function next() { if (i < Q.length - 1) { i++; render(); } else { $('#prog').style.width = '100%'; show('end'); } }
 $('#back').onclick = () => { if (i > 0) { i--; render(); } };
