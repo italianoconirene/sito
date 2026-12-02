@@ -2,6 +2,7 @@
 // che aggiunge il contatto con l'etichetta "newsletter" e le manda un'email.
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyoeZjGM_-CFALcm7RhRQ5vFuDzVS7zODtgxof4Nwl0UQoPYyCBivKPqQyc3NjVevco/exec"; // URL della web app di Google Apps Script (da incollare)
 const TOKEN = "8a3fe8b99fd888c58918eeb8";
+const PAUSED = ["test", "unsubscribe"];
 
 const json = (o, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
@@ -13,6 +14,9 @@ export default {
     const ACTIONS = { "/api/subscribe": "subscribe", "/api/unsubscribe": "unsubscribe", "/api/test": "test" };
     const action = ACTIONS[url.pathname];
     if (action) {
+      // TEMPORANEO: finché su Google non è pubblicata la nuova versione dello script,
+      // test e disiscrizione verrebbero trattati come iscrizioni: li sospendo.
+      if (PAUSED.includes(action)) return json({ ok: false }, 503);
       if (req.method !== "POST") return json({ ok: false }, 405);
       let d;
       try { d = await req.json(); } catch { return json({ ok: false }, 400); }
