@@ -1,6 +1,6 @@
 // Iscrizione newsletter: inoltra nome ed email allo script Google di Irene,
 // che aggiunge il contatto con l'etichetta "newsletter" e le manda un'email.
-const SCRIPT_URL = ""; // URL della web app di Google Apps Script (da incollare)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyoeZjGM_-CFALcm7RhRQ5vFuDzVS7zODtgxof4Nwl0UQoPYyCBivKPqQyc3NjVevco/exec"; // URL della web app di Google Apps Script (da incollare)
 const TOKEN = "8a3fe8b99fd888c58918eeb8";
 
 const json = (o, s = 200) =>
