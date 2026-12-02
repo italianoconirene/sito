@@ -1,5 +1,9 @@
 {
   "name": "italianoconirene-sito",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "send_email": [
+    { "name": "MAILER", "destination_address": "italianoconirene@gmail.com" }
+  ]
 }

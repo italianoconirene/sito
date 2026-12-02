@@ -433,6 +433,21 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
  </div>
 </section>
 
+<section class="wrap" id="newsletter" style="padding-top:clamp(50px,7vw,90px);padding-bottom:clamp(50px,7vw,90px)">
+ <div class="nl">
+  <div><h2 style="font-size:clamp(28px,3.6vw,40px)">📬 <span lang="en">From my notebook to your inbox</span><span lang="it">Dal mio quaderno alla tua email</span></h2>
+   <p style="margin:12px 0 0" lang="en">Stories, new words and my tips: an article, a song, a podcast, a recipe.</p>
+   <p style="margin:12px 0 0" lang="it">Storie, parole nuove e i miei consigli: un articolo, una canzone, un podcast, una ricetta.</p></div>
+  <form id="nlf">
+   <input type="text" name="name" autocomplete="given-name" placeholder="Nome / First name" aria-label="First name">
+   <input type="email" name="email" required autocomplete="email" placeholder="Email" aria-label="Email">
+   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <label class="ck"><input type="checkbox" required> <span lang="en">I'd like to receive the newsletter. I can unsubscribe at any time.</span><span lang="it">Voglio ricevere la newsletter. Posso cancellarmi quando voglio.</span></label>
+   <button class="btn" type="submit"><span lang="en">Subscribe</span><span lang="it">Iscriviti</span></button>
+   <p class="msg" id="nlm" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
 </main>
 
 <footer>
@@ -511,6 +526,9 @@ const FAQ=[
  ['How soon am I expected to see progress?','Quando vedrò i primi progressi?','Everyone learns at their own pace, but with the right support, you\'ll start making progress <b>from the very first lesson!</b> I like to keep things fun by mixing in new challenges while also building on what you\'ve already learned, so you feel confident and excited about your language journey','Ognuno impara al suo ritmo, ma con il giusto supporto farai progressi <b>dalla primissima lezione!</b> Mi piace mantenere tutto divertente, alternando sfide nuove e quello che hai già imparato, così ti senti sicur* ed entusiasta del tuo percorso.']
 ];
 $('#faqs').innerHTML=FAQ.map(f=>`<details><summary>${bi(f[0],f[1])}</summary><p><span lang="en">${f[2]}</span><span lang="it">${f[3]}</span></p></details>`).join('');
+$('#nlf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#nlm'),b=f.querySelector('button[type=submit]');b.disabled=true;m.innerHTML=bi('Sending…','Invio…');
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('[name=name]').value,email:f.querySelector('[name=email]').value,website:f.querySelector('[name=website]').value,lang:root.dataset.lang})});
+if(!r.ok)throw new Error('send');m.innerHTML=bi("Grazie! You're in. See you in your inbox 📬",'Grazie! Ci sei. Ci vediamo nella tua casella email 📬');f.reset()}catch(err){m.innerHTML=bi('Something went wrong. Please write to italianoconirene@gmail.com','Qualcosa non ha funzionato. Scrivimi a italianoconirene@gmail.com')}b.disabled=false});
 const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([en])=>st.classList.toggle('show',!en.isIntersecting)).observe(document.querySelector('.hero'));
 }
 </script>
