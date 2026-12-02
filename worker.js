@@ -10,7 +10,8 @@ const clean = s => String(s || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200)
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname === "/api/subscribe") {
+    if (url.pathname === "/api/subscribe" || url.pathname === "/api/unsubscribe") {
+      const action = url.pathname === "/api/subscribe" ? "subscribe" : "unsubscribe";
       if (req.method !== "POST") return json({ ok: false }, 405);
       let d;
       try { d = await req.json(); } catch { return json({ ok: false }, 400); }
@@ -23,7 +24,7 @@ export default {
         const r = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "content-type": "text/plain" },
-          body: JSON.stringify({ token: TOKEN, name, email, lang: clean(d.lang) })
+          body: JSON.stringify({ token: TOKEN, action, name, email, lang: clean(d.lang) })
         });
         const t = await r.text();
         return t.includes('"ok":true') ? json({ ok: true }) : json({ ok: false }, 502);

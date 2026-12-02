@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Newsletter · Italiano con Irene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Karla:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24277a;--paper:#fbe6dd;--acc:#f27630;--blue:#2b2e8f;--line:#eebfae}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;padding:22px}
+.card{background:#fff;max-width:440px;width:100%;border-radius:18px;padding:34px 28px;box-shadow:6px 6px 0 var(--blue);text-align:center}
+.logo{font:800 13px Archivo,sans-serif;letter-spacing:.14em;color:var(--blue);text-decoration:none}
+h1{font:700 34px Caveat,cursive;margin:14px 0 6px}
+p{margin:0 0 18px}
+input{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;color:inherit}
+input:focus{outline:none;border-color:var(--acc)}
+button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 16px Karla,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+.lang{margin-top:18px;font-size:14px}
+.lang a{color:var(--ink);cursor:pointer}
+#msg{margin-top:16px;font-weight:600;min-height:1em}
+[data-lang=en] [lang=it],[data-lang=it] [lang=en]{display:none!important}
+</style>
+</head>
+<body data-lang="it">
+<main class="card">
+  <a class="logo" href="/">ITALIANO CON IRENE</a>
+  <h1><span lang="it">Ci lasciamo? 🥲</span><span lang="en">Leaving already? 🥲</span></h1>
+  <p><span lang="it">Scrivi la tua email e non riceverai più la newsletter.</span><span lang="en">Enter your email and you won't receive the newsletter any more.</span></p>
+  <form id="f">
+    <input type="email" name="email" required placeholder="email@example.com" autocomplete="email">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button type="submit"><span lang="it">Cancellami</span><span lang="en">Unsubscribe me</span></button>
+  </form>
+  <div id="msg" aria-live="polite"></div>
+  <div class="lang"><a data-l="it">🇮🇹 Italiano</a> · <a data-l="en">🇬🇧 English</a></div>
+</main>
+<script>
+const b=document.body,m=document.getElementById('msg');
+const q=new URLSearchParams(location.search);
+if(q.get('lang')==='en'||(!q.get('lang')&&!navigator.language.startsWith('it')))b.dataset.lang='en';
+document.querySelectorAll('[data-l]').forEach(a=>a.onclick=()=>b.dataset.lang=a.dataset.l);
+const bi=(it,en)=>`<span lang="it">${it}</span><span lang="en">${en}</span>`;
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button');btn.disabled=true;m.innerHTML=bi('Un attimo…','One moment…');
+  try{
+    const r=await fetch('/api/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:f.email.value,website:f.website.value,lang:b.dataset.lang})});
+    if(!r.ok)throw 0;
+    f.style.display='none';
+    m.innerHTML=bi('Fatto! Non riceverai più la newsletter. Se cambi idea, sai dove trovarmi 🌸','Done! You won\'t receive the newsletter any more. If you change your mind, you know where to find me 🌸');
+  }catch(_){m.innerHTML=bi('Qualcosa non ha funzionato. Scrivimi a italianoconirene@gmail.com','Something went wrong. Please write to italianoconirene@gmail.com');btn.disabled=false}
+});
+</script>
+</body>
+</html>
