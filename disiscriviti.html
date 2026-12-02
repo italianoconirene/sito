@@ -33,7 +33,7 @@ button:disabled{opacity:.6}
   <p><span lang="it">Scrivi la tua email e non riceverai più la newsletter.</span><span lang="en">Enter your email and you won't receive the newsletter any more.</span></p>
   <form id="f">
     <input type="email" name="email" required placeholder="email@example.com" autocomplete="email">
-    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <input type="text" name="hpx" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <button type="submit"><span lang="it">Cancellami</span><span lang="en">Unsubscribe me</span></button>
   </form>
   <div id="msg" aria-live="polite"></div>
@@ -49,7 +49,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,btn=f.querySelector('button');btn.disabled=true;m.innerHTML=bi('Un attimo…','One moment…');
   try{
     const r=await fetch('/api/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:f.email.value,website:f.website.value,lang:b.dataset.lang})});
+      body:JSON.stringify({email:f.email.value,website:f.hpx.value,lang:b.dataset.lang})});
     if(!r.ok)throw 0;
     f.style.display='none';
     m.innerHTML=bi('Fatto! Non riceverai più la newsletter. Se cambi idea, sai dove trovarmi 🌸','Done! You won\'t receive the newsletter any more. If you change your mind, you know where to find me 🌸');

@@ -74,7 +74,7 @@ label.ck a{color:inherit}
     <form id="f">
       <input type="text" name="name" autocomplete="given-name" placeholder="Nome / First name" required>
       <input type="email" name="email" autocomplete="email" placeholder="Email" required>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input type="text" name="hpx" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <label class="ck"><input type="checkbox" name="newsletter"> <span><span lang="en">I'd also like to receive the newsletter 📬</span><span lang="it">Voglio ricevere anche la newsletter 📬</span></span></label>
       <label class="ck"><input type="checkbox" required> <span><span lang="en">I agree to Irene using my email to send me the result (<a href="/privacy?lang=en" target="_blank">privacy</a>).</span><span lang="it">Acconsento che Irene usi la mia email per mandarmi il risultato (<a href="/privacy?lang=it" target="_blank">privacy</a>).</span></span></label>
       <button class="btn" type="submit"><span lang="en">Send me my result 💌</span><span lang="it">Mandami il risultato 💌</span></button>
@@ -163,7 +163,7 @@ $('#f').addEventListener('submit', async e => {
   const r0 = result();
   try {
     const r = await fetch('/api/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      name: f.elements.name.value, email: f.elements.email.value, website: f.elements.website.value, newsletter: f.elements.newsletter.checked,
+      name: f.elements.name.value, email: f.elements.email.value, website: f.elements.hpx.value, newsletter: f.elements.newsletter.checked,
       lang: b.dataset.lang, score: r0.score, level: r0.level, answers: r0.answers }) });
     if (!r.ok) throw 0;
     show('done');

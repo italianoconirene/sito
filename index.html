@@ -447,7 +447,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
   <form id="nlf">
    <input type="text" name="name" autocomplete="given-name" placeholder="Nome / First name" aria-label="First name">
    <input type="email" name="email" required autocomplete="email" placeholder="Email" aria-label="Email">
-   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <input type="text" name="hpx" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <label class="ck"><input type="checkbox" required> <span lang="en">I'd like to receive the newsletter. I can unsubscribe at any time (<a href="/privacy?lang=en" target="_blank">privacy</a>).</span><span lang="it">Voglio ricevere la newsletter. Posso cancellarmi quando voglio (<a href="/privacy?lang=it" target="_blank">privacy</a>).</span></label>
    <button class="btn" type="submit"><span lang="en">Subscribe</span><span lang="it">Iscriviti</span></button>
    <p class="msg" id="nlm" aria-live="polite"></p>
@@ -533,7 +533,7 @@ const FAQ=[
 ];
 $('#faqs').innerHTML=FAQ.map(f=>`<details><summary>${bi(f[0],f[1])}</summary><p><span lang="en">${f[2]}</span><span lang="it">${f[3]}</span></p></details>`).join('');
 $('#nlf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#nlm'),b=f.querySelector('button[type=submit]');b.disabled=true;m.innerHTML=bi('Sending…','Invio…');
-try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('[name=name]').value,email:f.querySelector('[name=email]').value,website:f.querySelector('[name=website]').value,lang:root.dataset.lang})});
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('[name=name]').value,email:f.querySelector('[name=email]').value,website:f.querySelector('[name=hpx]').value,lang:root.dataset.lang})});
 if(!r.ok)throw new Error('send');m.innerHTML=bi("Grazie! You're in. See you in your inbox 📬",'Grazie! Ci sei. Ci vediamo nella tua casella email 📬');f.reset()}catch(err){m.innerHTML=bi('Something went wrong. Please write to italianoconirene@gmail.com','Qualcosa non ha funzionato. Scrivimi a italianoconirene@gmail.com')}b.disabled=false});
 const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([en])=>st.classList.toggle('show',!en.isIntersecting)).observe(document.querySelector('.hero'));
 }
