@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test di livello · Italiano con Irene</title>
+<meta name="description" content="15 domande per scoprire il tuo livello di italiano, da A1 a C1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Karla:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24277a;--paper:#fbe6dd;--acc:#f27630;--acc2:#e04e1b;--blue:#2b2e8f;--line:#eebfae;--yel:#ffd75e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;padding:22px}
+.card{background:#fff;max-width:560px;margin:10px auto;border-radius:20px;padding:30px 26px;box-shadow:6px 6px 0 var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.logo{font:800 13px Archivo,sans-serif;letter-spacing:.14em;color:var(--blue);text-decoration:none}
+.flags button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:15px;cursor:pointer}
+.flags button[aria-pressed=true]{border-color:var(--acc)}
+h1{font:700 42px/1.1 Caveat,cursive;margin:16px 0 8px}
+.note{background:#fff6e0;border-left:5px solid var(--yel);padding:12px 14px;border-radius:10px;font-size:15px;margin:16px 0 22px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 17px Karla,sans-serif;padding:14px 28px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:default}
+.bar{height:8px;background:#f3e3dc;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.count{font-size:14px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.count button{border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer;padding:0 4px}
+.count button:disabled{opacity:.25;cursor:default}
+.q{font-size:21px;font-weight:600;margin:22px 0 18px;min-height:3em}
+.q .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--acc)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:600 17px Karla,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:#fff1e8}
+.opt.idk{color:#8a7f9a;font-weight:400}
+form{display:grid;gap:10px;margin-top:14px}
+input[type=text],input[type=email]{font:inherit;padding:13px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink)}
+input:focus{outline:none;border-color:var(--acc)}
+label.ck{display:flex;gap:8px;font-size:14px;line-height:1.4;opacity:.85;align-items:flex-start}
+label.ck a{color:inherit}
+#msg{font-weight:700;min-height:1.2em}
+.hide{display:none!important}
+.center{text-align:center}
+[data-lang=en] [lang=it],[data-lang=it] [lang=en]{display:none!important}
+@media(max-width:480px){.card{padding:24px 18px}.q{font-size:19px}}
+</style>
+</head>
+<body data-lang="en">
+<main class="card">
+  <div class="top">
+    <a class="logo" href="/">ITALIANO CON IRENE</a>
+    <div class="flags"><button data-l="en" aria-label="English">🇬🇧</button> <button data-l="it" aria-label="Italiano">🇮🇹</button></div>
+  </div>
+
+  <section id="intro">
+    <h1><span lang="en">What's your level? ✏️</span><span lang="it">Qual è il tuo livello? ✏️</span></h1>
+    <p><span lang="en">15 quick questions, from beginner to advanced. Choose the right word for each sentence: if you don't know, just tap "Non lo so" 🤷. At the end you'll receive your result by email.</span><span lang="it">15 domande veloci, dal livello base all'avanzato. Scegli la parola giusta per ogni frase: se non la sai, tocca "Non lo so" 🤷. Alla fine riceverai il risultato via email.</span></p>
+    <div class="note"><span lang="en">This test only gives you an idea of your level. A real assessment covers all skills (listening, reading, writing and speaking) and is done live, with a teacher.</span><span lang="it">Questo test ti dà solo un'idea del tuo livello. Una vera valutazione considera tutte le competenze (ascoltare, leggere, scrivere e parlare) e si fa dal vivo, con un'insegnante.</span></div>
+    <div class="center"><button class="btn" id="start"><span lang="en">Let's start! 🚀</span><span lang="it">Cominciamo! 🚀</span></button></div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="count"><button id="back" aria-label="Indietro">←</button><span id="num"></span><span style="width:30px"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="end" class="hide">
+    <h1><span lang="en">Finished! 🎉</span><span lang="it">Finito! 🎉</span></h1>
+    <p><span lang="en">Bravo/a! Where shall I send your result?</span><span lang="it">Brav*! Dove ti mando il risultato?</span></p>
+    <form id="f">
+      <input type="text" name="name" autocomplete="given-name" placeholder="Nome / First name" required>
+      <input type="email" name="email" autocomplete="email" placeholder="Email" required>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="ck"><input type="checkbox" name="newsletter"> <span><span lang="en">I'd also like to receive the newsletter 📬</span><span lang="it">Voglio ricevere anche la newsletter 📬</span></span></label>
+      <label class="ck"><input type="checkbox" required> <span><span lang="en">I agree to Irene using my email to send me the result (<a href="/privacy?lang=en" target="_blank">privacy</a>).</span><span lang="it">Acconsento che Irene usi la mia email per mandarmi il risultato (<a href="/privacy?lang=it" target="_blank">privacy</a>).</span></span></label>
+      <button class="btn" type="submit"><span lang="en">Send me my result 💌</span><span lang="it">Mandami il risultato 💌</span></button>
+      <p id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="done" class="hide center">
+    <h1><span lang="en">Check your inbox! 📬</span><span lang="it">Controlla la tua email! 📬</span></h1>
+    <p><span lang="en">Your result is on its way. If you can't find it, have a look in your spam folder.</span><span lang="it">Il risultato sta arrivando. Se non lo trovi, dai un'occhiata nello spam.</span></p>
+    <p><a class="btn" href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener"><span lang="en">Book your free trial ☕</span><span lang="it">Prenota la prova gratuita ☕</span></a></p>
+    <p><a href="/" style="color:var(--ink)"><span lang="en">Back to the site</span><span lang="it">Torna al sito</span></a></p>
+  </section>
+</main>
+<script>
+// La prima opzione è sempre quella giusta (l'ordine viene mescolato).
+const Q = [
+  ["A1","Ciao! Io ___ Sofia e sono di Milano 😊",["sono","ho","è"]],
+  ["A1","Buongiorno! ___ un cappuccino e un cornetto, per favore ☕",["Vorrei","Vorrebbe","Volete"]],
+  ["A1","Sabato Luca e Marco ___ al mare e si sono divertiti tantissimo 🏖️",["sono andati","hanno andato","sono andate"]],
+  ["A2","Da bambina, Giulia ___ sempre il gelato al pistacchio 🍦",["mangiava","mangia","mangerebbe"]],
+  ["A2","Quante fragole compri? ___ compro un chilo! 🍓",["Ne","Le","Li"]],
+  ["A2","L'estate prossima ___ in Sicilia: che bello! ☀️",["andremo","andavamo","siamo andati"]],
+  ["B1","Spero che tu ___ una bellissima giornata! 🌸",["abbia","hai","avessi"]],
+  ["B1","Se ___ più tempo libero, imparerei a ballare il tango 💃",["avessi","avrei","ho"]],
+  ["B1","Quando siamo arrivati alla festa, i nostri amici ___ già la torta 🎂",["avevano preparato","hanno preparato","prepareranno"]],
+  ["B2","Se avessimo prenotato prima, ___ il tavolo in terrazza! 🌅",["avremmo avuto","avremo","avessimo avuto"]],
+  ["B2","Leonardo da Vinci ___ la Gioconda all'inizio del Cinquecento 🎨",["dipinse","dipingerebbe","dipinga"]],
+  ["B2","Ti mando la ricetta affinché tu ___ preparare il tiramisù anche a casa! 🍰",["possa","puoi","potrai"]],
+  ["C1","Il tuo messaggio è arrivato al momento giusto: è caduto ___! 🫘",["a fagiolo","a picco","in piedi"]],
+  ["C1","Se ieri sera non avessi ballato fino all'alba, oggi ___ meno stanca 😄",["sarei","sarei stata","fossi"]],
+  ["C1","Ha vinto il primo premio e ora ___ di gioia! 🏆",["gongola","sgomita","brontola"]]
+];
+const IDK = "Non lo so 🤷";
+const $ = s => document.querySelector(s), b = document.body;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const order = Q.map(q => shuffle(q[2]));
+const ans = new Array(Q.length).fill(null);
+let i = 0;
+
+const setLang = l => { b.dataset.lang = l; document.documentElement.lang = l; document.querySelectorAll('.flags button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === l)); try { localStorage.setItem('ici-lang', l) } catch (e) {} };
+let l0 = null; try { l0 = localStorage.getItem('ici-lang') } catch (e) {}
+setLang(l0 === 'it' ? 'it' : 'en');
+document.querySelectorAll('.flags button').forEach(x => x.onclick = () => setLang(x.dataset.l));
+
+function show(id) { ['intro', 'quiz', 'end', 'done'].forEach(s => $('#' + s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
+
+function render() {
+  const [, text] = Q[i];
+  $('#num').textContent = (i + 1) + ' / ' + Q.length;
+  $('#prog').style.width = (i / Q.length * 100) + '%';
+  $('#back').disabled = i === 0;
+  $('#q').innerHTML = text.replace('___', '<span class="gap"></span>');
+  const box = $('#opts'); box.innerHTML = '';
+  [...order[i], IDK].forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (o === IDK ? ' idk' : '') + (ans[i] === o ? ' sel' : '');
+    btn.textContent = o;
+    btn.onclick = () => { ans[i] = o; btn.classList.add('sel'); setTimeout(next, 220); };
+    box.appendChild(btn);
+  });
+}
+function next() { if (i < Q.length - 1) { i++; render(); } else { $('#prog').style.width = '100%'; show('end'); } }
+$('#back').onclick = () => { if (i > 0) { i--; render(); } };
+$('#start').onclick = () => { show('quiz'); render(); };
+
+function result() {
+  const score = Q.reduce((n, q, k) => n + (ans[k] === q[2][0] ? 1 : 0), 0);
+  const level = score <= 3 ? 'A1' : score <= 6 ? 'A2' : score <= 9 ? 'B1' : score <= 12 ? 'B2' : 'C1';
+  const lines = Q.map((q, k) => {
+    const a = ans[k], ok = a === q[2][0];
+    const mark = ok ? '✅' : (a === IDK || !a) ? '🤷' : '❌';
+    return mark + ' ' + (k + 1) + ' (' + q[0] + ') ' + q[1].replace('___', '[' + q[2][0] + ']') + (ok ? '' : ' → ' + (a || '-'));
+  }).join('\n');
+  return { score, level, answers: lines };
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('button[type=submit]'), m = $('#msg');
+  btn.disabled = true;
+  m.innerHTML = '<span lang="en">Sending…</span><span lang="it">Invio…</span>';
+  const r0 = result();
+  try {
+    const r = await fetch('/api/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      name: f.elements.name.value, email: f.elements.email.value, website: f.elements.website.value, newsletter: f.elements.newsletter.checked,
+      lang: b.dataset.lang, score: r0.score, level: r0.level, answers: r0.answers }) });
+    if (!r.ok) throw 0;
+    show('done');
+  } catch (_) {
+    m.innerHTML = '<span lang="en">Something went wrong. Please write to italianoconirene@gmail.com</span><span lang="it">Qualcosa non ha funzionato. Scrivimi a italianoconirene@gmail.com</span>';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
