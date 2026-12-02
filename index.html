@@ -149,6 +149,7 @@ footer h2{color:var(--acc)}
 .ft{display:flex;flex-wrap:wrap;gap:14px 30px;font:800 20px Archivo,sans-serif;margin-top:20px}
 .ft a{text-decoration:none;border-bottom:3px solid var(--acc)}
 .copy{opacity:.7;font-size:14px;margin-top:36px}
+.copy a,.ck a{color:inherit;text-decoration:underline}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none}
 .sticky .btn{width:100%;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
 @media(max-width:700px){.sticky.show{display:block}}
@@ -442,7 +443,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
    <input type="text" name="name" autocomplete="given-name" placeholder="Nome / First name" aria-label="First name">
    <input type="email" name="email" required autocomplete="email" placeholder="Email" aria-label="Email">
    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-   <label class="ck"><input type="checkbox" required> <span lang="en">I'd like to receive the newsletter. I can unsubscribe at any time.</span><span lang="it">Voglio ricevere la newsletter. Posso cancellarmi quando voglio.</span></label>
+   <label class="ck"><input type="checkbox" required> <span lang="en">I'd like to receive the newsletter. I can unsubscribe at any time (<a href="/privacy?lang=en" target="_blank">privacy</a>).</span><span lang="it">Voglio ricevere la newsletter. Posso cancellarmi quando voglio (<a href="/privacy?lang=it" target="_blank">privacy</a>).</span></label>
    <button class="btn" type="submit"><span lang="en">Subscribe</span><span lang="it">Iscriviti</span></button>
    <p class="msg" id="nlm" aria-live="polite"></p>
   </form>
@@ -458,7 +459,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
    <a href="https://www.instagram.com/italianoconirene/" target="_blank" rel="noopener">Instagram</a>
    <a href="https://www.facebook.com/italianoconirene/" target="_blank" rel="noopener">Facebook</a>
   </div>
-  <p class="copy">©2026 by Italiano con Irene</p>
+  <p class="copy">©2026 by Italiano con Irene · <a href="/privacy">Privacy</a></p>
  </div>
 </footer>
 <div class="sticky" id="sticky"><a class="btn" href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener"><span lang="en">Book your free trial!</span><span lang="it">Prenota la prova gratuita!</span></a></div>
