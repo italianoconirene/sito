@@ -39,13 +39,16 @@ p{margin:0 0 18px}
 nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(8px)}
 .nv{display:flex;align-items:center;gap:20px;height:76px;border-bottom:2px solid var(--ink)}
 .logo img{width:54px;height:54px}
-.links{display:flex;gap:22px;margin-left:auto;font:700 15px Archivo,sans-serif}
-.links a{text-decoration:none}.links a:hover{color:var(--acc2)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand{font:800 19px/1.1 Archivo,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.links{display:flex;gap:18px;margin-left:auto;font:700 14px Archivo,sans-serif;white-space:nowrap}
+.links a{text-decoration:none;flex:none}.links a:hover{color:var(--acc2)}
 .flags{display:flex;gap:4px}
 .flags button{border:2px solid transparent;background:none;border-radius:10px;font-size:22px;line-height:1;padding:4px 5px;cursor:pointer}
 .flags button[aria-pressed=true]{border-color:var(--acc)}
-.nv .btn{padding:10px 18px;min-height:44px;font-size:14px}
-@media(max-width:1000px){.links{display:none}.flags{margin-left:auto}}
+.nv .btn{padding:10px 18px;min-height:44px;font-size:14px;white-space:nowrap;flex:none}
+@media(max-width:1180px){.links{gap:14px;font-size:13px}}
+@media(max-width:1000px){html{scroll-padding-top:124px}.nv{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:6px}.links{order:5;width:100%;margin:0;overflow-x:auto;gap:18px;padding:4px 0 10px;font-size:14px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.flags{margin-left:auto}}
+@media(max-width:400px){.brand{font-size:16px}.logo img{width:44px;height:44px}}
 @media(max-width:540px){.nv .btn{display:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,70px)}
@@ -69,7 +72,7 @@ nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 9
 .stamp big{display:block;font-size:30px;letter-spacing:0}
 /* goal picker */
 .goals h2{margin-bottom:8px}
-.lvl{text-align:center;margin:34px 0 0}.lvl a{display:inline-block;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--acc);padding-bottom:2px}
+.lvl{text-align:center;margin:34px 0 0}.lvl a{display:inline-block;font:800 17px Archivo,sans-serif;color:var(--ink);text-decoration:none;background:var(--yel,#ffd75e);padding:12px 24px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.lvl a:hover{transform:translateY(-2px)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:12px 20px;font:700 17px Archivo,sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -292,13 +295,15 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 </head>
 <body>
 <nav><div class="wrap nv">
- <a class="logo" href="#top" aria-label="Italiano con Irene, home"><img src="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png/v1/fit/w_130,h_130/logo.png" alt="Italiano con Irene, online Italian classes"></a>
+ <a class="logo" href="#top" aria-label="Italiano con Irene, home"><img src="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png/v1/fit/w_130,h_130/logo.png" alt=""><span class="brand">Italiano con Irene</span></a>
  <div class="links">
   <a href="#about"><span lang="en">About me</span><span lang="it">Chi sono</span></a>
   <a href="#courses"><span lang="en">Courses</span><span lang="it">Corsi</span></a>
+  <a href="/test"><span lang="en">Level test</span><span lang="it">Test di livello</span></a>
   <a href="#dopolezione">Il Dopolezione</a>
   <a href="#reviews"><span lang="en">Reviews</span><span lang="it">Recensioni</span></a>
   <a href="#faq">FAQ</a>
+  <a href="#newsletter">Newsletter</a>
  </div>
  <div class="flags"><button data-l="en" aria-label="English">🇬🇧</button><button data-l="it" aria-label="Italiano">🇮🇹</button></div>
  <a class="btn" href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener"><span lang="en">Book your free trial!</span><span lang="it">Prova gratuita!</span></a>
