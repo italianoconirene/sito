@@ -6,19 +6,20 @@
 <title>Test di livello · Italiano con Irene</title>
 <meta name="description" content="15 domande per scoprire il tuo livello di italiano, da A1 a C1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Karla:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png">
 <style>
 :root{--ink:#24277a;--paper:#fbe6dd;--acc:#f27630;--acc2:#e04e1b;--blue:#2b2e8f;--line:#eebfae;--yel:#ffd75e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;padding:22px}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:18px/1.6 Karla,system-ui,sans-serif;padding:22px}
 .card{background:#fff;max-width:560px;margin:10px auto;border-radius:20px;padding:30px 26px;box-shadow:6px 6px 0 var(--blue)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.logo{font:800 13px Archivo,sans-serif;letter-spacing:.14em;color:var(--blue);text-decoration:none}
+.logo{display:inline-block;line-height:0}.logo img{width:52px;height:52px;border-radius:50%}
 .flags button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:15px;cursor:pointer}
 .flags button[aria-pressed=true]{border-color:var(--acc)}
-h1{font:700 42px/1.1 Caveat,cursive;margin:16px 0 8px}
+h1{font:800 34px/1.08 Archivo,sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:16px 0 8px}
 .note{background:#fff6e0;border-left:5px solid var(--yel);padding:12px 14px;border-radius:10px;font-size:15px;margin:16px 0 22px}
-.btn{display:inline-block;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 17px Karla,sans-serif;padding:14px 28px;cursor:pointer;text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--acc2);color:#fff;font:800 17px Archivo,sans-serif;padding:14px 28px;cursor:pointer;text-decoration:none}
 .btn:disabled{opacity:.55;cursor:default}
 .bar{height:8px;background:#f3e3dc;border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
@@ -48,7 +49,7 @@ label.ck a{color:inherit}
 <body data-lang="en">
 <main class="card">
   <div class="top">
-    <a class="logo" href="/">ITALIANO CON IRENE</a>
+    <a class="logo" href="/" aria-label="Italiano con Irene, home"><img src="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png/v1/fit/w_130,h_130/logo.png" alt="Italiano con Irene" width="52" height="52"></a>
     <div class="flags"><button data-l="en" aria-label="English">🇬🇧</button> <button data-l="it" aria-label="Italiano">🇮🇹</button></div>
   </div>
 
