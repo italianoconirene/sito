@@ -1,11 +1,11 @@
-import { EmailMessage } from "cloudflare:email";
+// Iscrizione newsletter: inoltra nome ed email allo script Google di Irene,
+// che aggiunge il contatto con l'etichetta "newsletter" e le manda un'email.
+const SCRIPT_URL = ""; // URL della web app di Google Apps Script (da incollare)
+const TOKEN = "8a3fe8b99fd888c58918eeb8";
 
-const TO = "italianoconirene@gmail.com";
-const FROM = "newsletter@italianoconirene.com";
-
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
-const clean = s => String(s || "").replace(/[\r\n]+/g, " ").trim();
-const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const json = (o, s = 200) =>
+  new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
+const clean = s => String(s || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200);
 
 export default {
   async fetch(req, env) {
@@ -14,34 +14,21 @@ export default {
       if (req.method !== "POST") return json({ ok: false }, 405);
       let d;
       try { d = await req.json(); } catch { return json({ ok: false }, 400); }
-      if (d.website) return json({ ok: true });
-      const email = clean(d.email).slice(0, 200);
-      const name = clean(d.name).slice(0, 100);
-      const lang = d.lang === "it" ? "italiano" : "inglese";
+      if (d.website) return json({ ok: true }); // honeypot: bot
+      const email = clean(d.email).toLowerCase();
+      const name = clean(d.name);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false }, 400);
-      const body = "Nuova iscrizione alla newsletter dal sito\n\n"
-        + "Nome: " + (name || "(non indicato)") + "\n"
-        + "Email: " + email + "\n"
-        + "Lingua del sito: " + lang + "\n"
-        + "Data: " + new Date().toLocaleString("it-IT", { timeZone: "Europe/Vienna" }) + "\n";
-      const raw = [
-        "From: Sito Italiano con Irene <" + FROM + ">",
-        "To: " + TO,
-        "Reply-To: " + email,
-        "Subject: =?UTF-8?B?" + b64("Nuova iscrizione newsletter: " + (name || email)) + "?=",
-        "Message-ID: <" + crypto.randomUUID() + "@italianoconirene.com>",
-        "Date: " + new Date().toUTCString(),
-        "MIME-Version: 1.0",
-        "Content-Type: text/plain; charset=utf-8",
-        "Content-Transfer-Encoding: base64",
-        "",
-        b64(body)
-      ].join("\r\n");
+      if (!SCRIPT_URL) return json({ ok: false }, 503);
       try {
-        await env.MAILER.send(new EmailMessage(FROM, TO, raw));
-        return json({ ok: true });
-      } catch (e) {
-        return json({ ok: false, error: String(e) }, 500);
+        const r = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "content-type": "text/plain" },
+          body: JSON.stringify({ token: TOKEN, name, email, lang: clean(d.lang) })
+        });
+        const t = await r.text();
+        return t.includes('"ok":true') ? json({ ok: true }) : json({ ok: false }, 502);
+      } catch {
+        return json({ ok: false }, 502);
       }
     }
     return env.ASSETS.fetch(req);
