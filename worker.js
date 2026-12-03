@@ -32,7 +32,7 @@ export default {
           body: JSON.stringify({
             token: TOKEN, action, name, email, lang: clean(d.lang),
             score: Number(d.score) || 0, level: clean(d.level).slice(0, 4),
-            answers: String(d.answers || "").slice(0, 3000), newsletter: !!d.newsletter
+            answers: String(d.answers || "").slice(0, 3000), newsletter: !!d.newsletter, desc: String(d.desc || "").slice(0, 600)
           })
         });
         const t = await r.text();

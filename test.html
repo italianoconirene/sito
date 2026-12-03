@@ -56,7 +56,7 @@ label.ck a{color:inherit}
   <section id="intro">
     <h1><span lang="en">What's your level? ✏️</span><span lang="it">Qual è il tuo livello? ✏️</span></h1>
     <p><span lang="en">15 quick questions, from beginner to advanced. Choose the right word for each sentence: if you don't know, just tap "Non lo so" 🤷. At the end you'll receive your result by email.</span><span lang="it">15 domande veloci, dal livello base all'avanzato. Scegli la parola giusta per ogni frase: se non la sai, tocca "Non lo so" 🤷. Alla fine riceverai il risultato via email.</span></p>
-    <div class="note"><span lang="en">This test only gives you an idea of your level. A real assessment covers all skills (listening, reading, writing and speaking) and is done live, with a teacher.</span><span lang="it">Questo test ti dà solo un'idea del tuo livello. Una vera valutazione considera tutte le competenze (ascoltare, leggere, scrivere e parlare) e si fa dal vivo, con un'insegnante.</span></div>
+    <div class="note"><span lang="en">This test only gives you an idea of your level. A real assessment covers all skills (listening, reading, writing and speaking) and is done live, with a teacher. The result ranges from A0 (complete beginner) to C1.</span><span lang="it">Questo test ti dà solo un'idea del tuo livello. Una vera valutazione considera tutte le competenze (ascoltare, leggere, scrivere e parlare) e si fa dal vivo, con un'insegnante. Il risultato va da A0 (principiante assoluto) a C1.</span></div>
     <div class="center"><button class="btn" id="start"><span lang="en">Let's start! 🚀</span><span lang="it">Cominciamo! 🚀</span></button></div>
   </section>
 
@@ -103,11 +103,29 @@ const Q = [
   ["B1","Quando siamo arrivati alla festa, i nostri amici ___ già la torta 🎂",["avevano preparato","hanno preparato","prepareranno"]],
   ["B2","Se avessimo prenotato prima, ___ il tavolo in terrazza! 🌅",["avremmo avuto","avremo","avessimo avuto"]],
   ["B2","Leonardo da Vinci ___ la Gioconda all'inizio del Cinquecento 🎨",["dipinse","dipingerebbe","dipinga"]],
-  ["B2","Ti mando la ricetta affinché tu ___ preparare il tiramisù anche a casa! 🍰",["possa","puoi","potrai"]],
-  ["C1","Il tuo messaggio è arrivato al momento giusto: è caduto ___! 🫘",["a fagiolo","a picco","in piedi"]],
+  ["B2","«Il test non è mica difficile!» vuol dire che il test… 😉",["non è per niente difficile","è un po' difficile","è difficilissimo"]],
+  ["C1","Il tiramisù, ___ prepara mia nonna ogni domenica! 🍰",["lo","la","ne"]],
   ["C1","Se ieri sera non avessi ballato fino all'alba, oggi ___ meno stanca 😄",["sarei","sarei stata","fossi"]],
   ["C1","Ha vinto il primo premio e ora ___ di gioia! 🏆",["gongola","sgomita","brontola"]]
 ];
+const DESC = {
+  it: {
+    A0: "Benvenuto/a nel mondo dell'italiano! Partiamo insieme da zero: presto saprai salutare, presentarti e ordinare un caffè. ☕",
+    A1: "Bravo/a! Hai fatto i primi passi in italiano. Sai salutare, presentarti e ordinare al bar. Adesso impariamo a parlare del passato e dei tuoi progetti! 😊",
+    A2: "Il tuo italiano è già buono! Sai parlare della tua giornata, del passato e dei tuoi progetti. Adesso impariamo a dire cosa pensi e cosa speri. 🌱",
+    B1: "Complimenti! Sai dire cosa pensi, cosa speri e cosa faresti se… Il prossimo passo: le ipotesi nel passato e le frasi più complesse, per un italiano ancora più ricco.",
+    B2: "Il tuo italiano è sciolto e ricco: racconti, argomenti e immagini scenari. Il prossimo passo: sfumature, registri e modi di dire, per suonare proprio come un* italian*.",
+    C1: "Bravissim*! Usi strutture complesse e modi di dire con disinvoltura. Il test arriva fino al C1: il prossimo passo è rendere il tuo italiano ancora più naturale, chiacchierando di tutto ciò che ami."
+  },
+  en: {
+    A0: "Welcome to the world of Italian! We'll start together from scratch: soon you'll be able to say hello, introduce yourself and order a coffee. ☕",
+    A1: "You're taking your first steps, and you're doing it well! You can already introduce yourself, order at the café and say what you did at the weekend. Next step: talking about your childhood habits and your plans.",
+    A2: "You already get by in lots of everyday situations: you talk about the past and your plans, and use pronouns like \"ne\". Next step: giving your opinion and making hypotheses with the subjunctive.",
+    B1: "You can say what you think, what you hope and what you would do if… Well done! Next step: hypotheses about the past and more complex sentences, for an even richer Italian.",
+    B2: "Your Italian is fluent and rich: you tell stories, argue and imagine scenarios. Next step: nuances, registers and idioms, to sound just like an Italian.",
+    C1: "Bravissimo/a! You handle complex structures and idioms with ease. The test goes up to C1: next step, making your Italian even more natural, chatting about everything you love."
+  }
+};
 const IDK = "Non lo so 🤷";
 const $ = s => document.querySelector(s), b = document.body;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -146,7 +164,7 @@ $('#start').onclick = () => { show('quiz'); render(); };
 
 function result() {
   const score = Q.reduce((n, q, k) => n + (ans[k] === q[2][0] ? 1 : 0), 0);
-  const level = score <= 3 ? 'A1' : score <= 6 ? 'A2' : score <= 9 ? 'B1' : score <= 12 ? 'B2' : 'C1';
+  const level = score === 0 ? 'A0' : score <= 3 ? 'A1' : score <= 6 ? 'A2' : score <= 9 ? 'B1' : score <= 12 ? 'B2' : 'C1';
   const lines = Q.map((q, k) => {
     const a = ans[k], ok = a === q[2][0];
     const mark = ok ? '✅' : (a === IDK || !a) ? '🤷' : '❌';
@@ -161,10 +179,13 @@ $('#f').addEventListener('submit', async e => {
   btn.disabled = true;
   m.innerHTML = '<span lang="en">Sending…</span><span lang="it">Invio…</span>';
   const r0 = result();
+  const post = body => fetch('/api/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
   try {
-    const r = await fetch('/api/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    const body = JSON.stringify({ desc: DESC[b.dataset.lang === 'it' ? 'it' : 'en'][r0.level],
       name: f.elements.name.value, email: f.elements.email.value, website: f.elements.hpx.value, newsletter: f.elements.newsletter.checked,
-      lang: b.dataset.lang, score: r0.score, level: r0.level, answers: r0.answers }) });
+      lang: b.dataset.lang, score: r0.score, level: r0.level, answers: r0.answers });
+    let r = await post(body);
+    if (!r.ok) { await new Promise(t => setTimeout(t, 1500)); r = await post(body); }
     if (!r.ok) throw 0;
     show('done');
   } catch (_) {
