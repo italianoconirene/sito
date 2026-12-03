@@ -173,6 +173,7 @@ function result() {
   return { score, level, answers: lines };
 }
 
+document.querySelectorAll('form').forEach(fm=>{const ck=fm.querySelector('input[type=checkbox][required]');if(!ck)return;fm.querySelectorAll('input[type=text],input[type=email]').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!ck.checked){e.preventDefault();ck.checked=true;const l=ck.closest('label');if(l){l.style.transition='background .3s';l.style.background='#ffe9a8';setTimeout(()=>l.style.background='',700)}}}))});
 $('#f').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, btn = f.querySelector('button[type=submit]'), m = $('#msg');

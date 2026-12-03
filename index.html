@@ -535,6 +535,7 @@ $('#faqs').innerHTML=FAQ.map(f=>`<details><summary>${bi(f[0],f[1])}</summary><p>
 $('#nlf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#nlm'),b=f.querySelector('button[type=submit]');b.disabled=true;m.innerHTML=bi('Sending…','Invio…');
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('[name=name]').value,email:f.querySelector('[name=email]').value,website:f.querySelector('[name=hpx]').value,lang:root.dataset.lang})});
 if(!r.ok)throw new Error('send');m.innerHTML=bi("Grazie! You're in. See you in your inbox 📬",'Grazie! Ci sei. Ci vediamo nella tua casella email 📬');f.reset()}catch(err){m.innerHTML=bi('Something went wrong. Please write to italianoconirene@gmail.com','Qualcosa non ha funzionato. Scrivimi a italianoconirene@gmail.com')}b.disabled=false});
+document.querySelectorAll('form').forEach(fm=>{const ck=fm.querySelector('input[type=checkbox][required]');if(!ck)return;fm.querySelectorAll('input[type=text],input[type=email]').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!ck.checked){e.preventDefault();ck.checked=true;const l=ck.closest('label');if(l){l.style.transition='background .3s';l.style.background='#ffe9a8';setTimeout(()=>l.style.background='',700)}}}))});
 const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([en])=>st.classList.toggle('show',!en.isIntersecting)).observe(document.querySelector('.hero'));
 }
 </script>
