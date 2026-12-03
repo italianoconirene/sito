@@ -2,7 +2,7 @@
 // che aggiunge il contatto con l'etichetta "newsletter" e le manda un'email.
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyoeZjGM_-CFALcm7RhRQ5vFuDzVS7zODtgxof4Nwl0UQoPYyCBivKPqQyc3NjVevco/exec"; // URL della web app di Google Apps Script (da incollare)
 const TOKEN = "8a3fe8b99fd888c58918eeb8";
-const PAUSED = ["test", "unsubscribe"];
+const PAUSED = [];
 
 const json = (o, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
