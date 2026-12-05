@@ -353,6 +353,51 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 #cwmsg{font-weight:700;margin-top:12px;min-height:1.4em}
 @media(max-width:420px){.cw div{width:30px;height:30px}.cw .c input{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.sr,.polar.sr{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important;transition:none!important}.frame.jolly{animation:none}.drawer,.totop{transition:none}}
+
+/* --- round 2 --- */
+nav .wrap.nv{max-width:none;padding-left:clamp(14px,3vw,36px);padding-right:clamp(14px,3vw,36px)}
+.nv .links{margin-left:auto}
+.logo img{transition:width .3s,height .3s}
+.brand{transition:font-size .3s}
+nav:not(.scrolled) .brand{font-size:clamp(20px,2.6vw,30px)}
+nav:not(.scrolled) .logo img{width:66px;height:66px}
+nav.scrolled .brand{font-size:18px}
+nav.scrolled .logo img{width:44px;height:44px}
+@media(max-width:1000px){nav:not(.scrolled) .brand{font-size:20px}nav:not(.scrolled) .logo img{width:50px;height:50px}}
+
+.welcome-band.slant{clip-path:none;margin:0}
+.welcome-band{position:relative;margin:36px 0!important}
+.welcome-band::before,.welcome-band::after{content:"";position:absolute;left:0;right:0;height:36px;background:var(--acc);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 C150 0 300 0 450 18 S750 36 900 14 S1100 0 1200 20 V36 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 C150 0 300 0 450 18 S750 36 900 14 S1100 0 1200 20 V36 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.welcome-band::before{top:-35px}
+.welcome-band::after{bottom:-35px;transform:scaleY(-1) scaleX(-1)}
+
+.frame{max-width:300px;margin:0 auto;background:#1d1f3a;padding:12px 10px 16px;border-radius:38px;box-shadow:0 30px 50px -24px rgba(20,20,60,.55),inset 0 0 0 2px #3b3e66}
+.frame::before{content:"";display:block;width:84px;height:20px;background:#1d1f3a;border-radius:0 0 14px 14px;position:absolute;top:12px;left:50%;translate:-50% 0;z-index:2}
+.frame iframe{height:560px!important;border-radius:28px!important;background:#fff}
+.frame .note{right:-20px}
+
+#about.band{padding-top:clamp(40px,6vw,70px);padding-bottom:clamp(30px,5vw,60px)}
+.about-h{margin-bottom:18px!important}
+.stop{margin-bottom:18px!important;gap:clamp(18px,3vw,34px)!important;grid-template-columns:190px 1fr!important}
+.stop.rev{grid-template-columns:1fr 190px!important}
+.stop p{margin:0 0 10px}
+@media(max-width:760px){.stop,.stop.rev{grid-template-columns:1fr!important}.stop .polar{max-width:200px}}
+
+#rv,.rv-nav{display:none!important}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
+.rcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 16px 30px -22px rgba(30,20,60,.45);display:flex;flex-direction:column}
+.rcard .top{height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:800 70px/1 Georgia,serif;color:rgba(255,255,255,.85)}
+.rcard .av{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--ink);font:800 22px Archivo,sans-serif;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.rcard .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rcard h3{margin:0;font:800 20px Archivo,sans-serif;color:var(--ink)}
+.rcard .meta{font-size:14px;color:var(--mute)}.rcard .meta .st{color:#f2a900;letter-spacing:1px}
+.rcard .tx{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rcard.open .tx{display:block}
+.rcard button{align-self:flex-start;border:0;background:none;padding:0;font:800 15px Archivo,sans-serif;color:var(--acc2);cursor:pointer}
+.rmore{display:block;margin:28px auto 0;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:12px 26px;font:800 16px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -397,7 +442,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
  </div>
 </section>
 
-<section class="welcome-band slant"><div class="wrap"><p><b class="bv">Benvenut*! 🌸🌸🌸</b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo!🚀</b></p></div></section>
+<section class="welcome-band"><div class="wrap"><p><b class="bv">Benvenut*! 🌸🌸🌸</b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo!🚀</b></p></div></section>
 
 <section class="stampband"><div class="wrap stamps">
  <div class="stamp"><span><big>DITALS</big><span lang="en">certified teacher</span><span lang="it">insegnante certificata</span></span></div>
@@ -485,7 +530,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 <section class="band" id="reviews">
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
-  <div class="rv" id="rv" style="margin-top:26px"></div>
+  <div class="rv" id="rv" style="margin-top:26px"></div><div class="rgrid" id="rgrid"></div><button class="rmore" id="rmore"><span lang="en">More reviews</span><span lang="it">Altre recensioni</span></button>
   <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div>
  </div>
 </section>
@@ -678,6 +723,21 @@ $('#cwcheck').onclick=()=>{let ok=0,tot=0,empty=0;for(const k in inputs){tot++;c
  if(ok===tot)msg(isIt()?'Bravissim*! 🎉 Hai fatto il giro d\'Italia!':'Bravissimo/a! 🎉 You\'ve toured all of Italy!');else msg(isIt()?`${ok} lettere giuste su ${tot}. Forza, ci sei quasi! 💪`:`${ok} of ${tot} letters right. Keep going! 💪`)};
 $('#cwhint').onclick=()=>{const empty=Object.keys(inputs).filter(k=>inputs[k].value!==grid[k]);if(!empty.length)return;const k=empty[Math.floor(Math.random()*empty.length)];inputs[k].value=grid[k];inputs[k].parentNode.classList.add('ok');inputs[k].parentNode.classList.remove('no')};
 $('#cwshow').onclick=()=>{for(const k in inputs){inputs[k].value=grid[k];inputs[k].parentNode.classList.remove('no')}msg(isIt()?'Ecco la soluzione! Quale città vorresti visitare? 🇮🇹':'Here\'s the solution! Which city would you like to visit? 🇮🇹')};
+})();
+</script>
+
+<script>
+(()=>{const $=q=>document.querySelector(q);
+const nav=document.querySelector('nav');const f=()=>nav.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+const R=(window.ICI&&ICI.reviews)||[];const cols=['#f27630','#2b2e8f','#e86f8f','#3c9d8f','#f2a900','#7a5cc2'];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g=$('#rgrid');let shown=0;const step=()=>innerWidth<600?3:6;
+const add=()=>{const end=Math.min(R.length,shown+step());for(let i=shown;i<end;i++){const r=R[i];const a=document.createElement('article');a.className='rcard';
+ a.innerHTML=`<div class="top" style="background:${cols[i%cols.length]}"><span>“</span><span class="av">${esc(r[0].trim()[0]||'★')}</span></div><div class="body"><h3>${esc(r[0])}</h3><div class="meta"><span class="st">★★★★★</span></div><p class="tx">${esc(r[1])}</p><button type="button"><span lang="en">Read more →</span><span lang="it">Leggi tutto →</span></button></div>`;
+ const b=a.querySelector('button');b.onclick=()=>{a.classList.toggle('open');b.innerHTML=a.classList.contains('open')?'<span lang="en">Show less ↑</span><span lang="it">Mostra meno ↑</span>':'<span lang="en">Read more →</span><span lang="it">Leggi tutto →</span>'};
+ g.appendChild(a);requestAnimationFrame(()=>{const t=a.querySelector('.tx');if(t.scrollHeight<=t.clientHeight+2)b.hidden=true})}
+ shown=end;$('#rmore').hidden=shown>=R.length};
+add();$('#rmore').onclick=add;
 })();
 </script>
 </body>
