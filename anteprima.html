@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&family=Grandstander:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Irene's own words, like a teacher's notebook you're allowed to peek into
    IDEA: the printed book page (orange on pink, ultramarine cover) plus her scrapbook of photos and notes
@@ -398,6 +398,17 @@ nav.scrolled .logo img{width:44px;height:44px}
 .rcard.open .tx{display:block}
 .rcard button{align-self:flex-start;border:0;background:none;padding:0;font:800 15px Archivo,sans-serif;color:var(--acc2);cursor:pointer}
 .rmore{display:block;margin:28px auto 0;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:12px 26px;font:800 16px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+
+/* --- font Grandstander --- */
+h1,h2,h3,.brand,.nv .links a,.drawer a,.bv,.btn,.choose b,.rcard h3,.cw-clues h3,.stamp b,.chip,.trio mark,.rmore,.cw-btns button{font-family:'Grandstander',Archivo,sans-serif!important}
+h1,h2{letter-spacing:-.01em}
+.brand{font-weight:800}
+/* onde più morbide, tipo colline */
+.welcome-band::before,.welcome-band::after{height:60px;
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E")}
+.welcome-band::before{top:-59px}.welcome-band::after{bottom:-59px}
+.welcome-band{margin:60px 0!important}
 </style>
 </head>
 <body>
