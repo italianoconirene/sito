@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il cruciverba delle città · Italiano con Irene</title>
+<meta name="description" content="Un cruciverba sulle 10 città più grandi d'Italia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png">
+<style>
+:root{--ink:#24277a;--paper:#fbe6dd;--acc:#f27630;--acc2:#e04e1b;--blue:#2b2e8f;--line:#eebfae;--yel:#ffd75e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:18px/1.6 Karla,system-ui,sans-serif;padding:22px}
+.card{background:#fff;max-width:560px;margin:10px auto;border-radius:20px;padding:30px 26px;box-shadow:6px 6px 0 var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.logo{display:inline-block;line-height:0}.logo img{width:52px;height:52px;border-radius:50%}
+.flags button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:15px;cursor:pointer}
+.flags button[aria-pressed=true]{border-color:var(--acc)}
+h1{font:800 34px/1.08 Archivo,sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:16px 0 8px}
+.note{background:#fff6e0;border-left:5px solid var(--yel);padding:12px 14px;border-radius:10px;font-size:15px;margin:16px 0 22px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--acc2);color:#fff;font:800 17px Archivo,sans-serif;padding:14px 28px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:default}
+.bar{height:8px;background:#f3e3dc;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.count{font-size:14px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.count button{border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer;padding:0 4px}
+.count button:disabled{opacity:.25;cursor:default}
+.q{font-size:21px;font-weight:600;margin:22px 0 18px;min-height:3em}
+.q .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--acc)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:600 17px Karla,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:#fff1e8}
+.idkbtn{margin-top:22px;background:#f3e3dc;border:0;border-radius:999px;padding:9px 20px;font:600 15px Karla,sans-serif;color:var(--ink);cursor:pointer}
+.idkbtn:hover,.idkbtn.sel{background:var(--yel)}
+form{display:grid;gap:10px;margin-top:14px}
+input[type=text],input[type=email]{font:inherit;padding:13px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink)}
+input:focus{outline:none;border-color:var(--acc)}
+label.ck{display:flex;gap:8px;font-size:14px;line-height:1.4;opacity:.85;align-items:flex-start}
+label.ck a{color:inherit}
+#msg{font-weight:700;min-height:1.2em}
+.hide{display:none!important}
+.center{text-align:center}
+[data-lang=en] [lang=it],[data-lang=it] [lang=en]{display:none!important}
+@media(max-width:480px){.card{padding:24px 18px}.q{font-size:19px}}
+.cw-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,50px);align-items:start;margin-top:28px}
+@media(max-width:860px){.cw-wrap{grid-template-columns:1fr}}
+.cw{display:grid;gap:3px;justify-content:start}
+.cw div{width:34px;height:34px;position:relative}
+.cw .c{background:#fff;border:2px solid var(--ink);border-radius:6px}
+.cw .c input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:800 17px Archivo,sans-serif;color:var(--ink);text-transform:uppercase;padding:0;outline:none;border-radius:4px}
+.cw .c input:focus{background:#fff1c2}
+.cw .c sup{position:absolute;top:1px;left:3px;font:700 9px Karla,sans-serif;color:var(--mute);pointer-events:none}
+.cw .c.ok{background:#d9f5df}.cw .c.no{background:#ffd9d2}
+.cw-clues h3{font:800 17px Archivo,sans-serif;margin:0 0 8px}
+.cw-clues ol{list-style:none;padding:0;margin:0 0 20px}
+.cw-clues li{padding:5px 0;font-size:16px}
+.cw-clues li b{display:inline-block;min-width:26px;color:var(--acc2)}
+.cw-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cw-btns button{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font:800 15px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.cw-btns button.main{background:var(--acc);color:#fff}
+#cwmsg{font-weight:700;margin-top:12px;min-height:1.4em}
+@media(max-width:420px){.cw div{width:30px;height:30px}.cw .c input{font-size:15px}}
+.card{max-width:980px}
+h1{font-family:Grandstander,Archivo,sans-serif}
+.sub{margin:0 0 6px;color:#4f5294}
+.cw-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,46px);align-items:start;margin-top:22px}
+@media(max-width:820px){.cw-wrap{grid-template-columns:1fr}}
+.more{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.more a{color:var(--ink);font-weight:700}.more a.btn{color:#fff}
+</style>
+</head>
+<body data-lang="en">
+<main class="card">
+  <div class="top">
+    <a class="logo" href="/" aria-label="Italiano con Irene, home"><img src="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png/v1/fit/w_130,h_130/logo.png" alt="Italiano con Irene" width="52" height="52"></a>
+    <div class="flags"><button data-l="en" aria-label="English">🇬🇧</button> <button data-l="it" aria-label="Italiano">🇮🇹</button></div>
+  </div>
+  <h1><span lang="en">The cities crossword 🧩</span><span lang="it">Il cruciverba delle città 🧩</span></h1>
+  <p class="sub"><span lang="en">Italy's 10 biggest cities: how many do you know?</span><span lang="it">Le 10 città più grandi d'Italia: quante ne conosci?</span></p>
+  <div class="cw-wrap">
+   <div><div class="cw" id="cw"></div>
+    <div class="cw-btns"><button class="main" id="cwcheck"><span lang="en">Check ✅</span><span lang="it">Controlla ✅</span></button><button id="cwhint"><span lang="en">A little hint 💡</span><span lang="it">Un aiutino 💡</span></button><button id="cwshow"><span lang="en">Show solution 👀</span><span lang="it">Soluzione 👀</span></button></div>
+    <p id="cwmsg" aria-live="polite"></p></div>
+   <div class="cw-clues"><h3><span lang="en">Across →</span><span lang="it">Orizzontali →</span></h3><ol id="cwa"></ol><h3><span lang="en">Down ↓</span><span lang="it">Verticali ↓</span></h3><ol id="cwd"></ol></div>
+  </div>
+  <div class="more"><a class="btn" href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener"><span lang="en">Book your free trial ☕</span><span lang="it">Prenota la prova gratuita ☕</span></a><a href="/test" style="align-self:center"><span lang="en">Take the level test ✏️</span><span lang="it">Fai il test di livello ✏️</span></a></div>
+</main>
+<script>
+const b=document.body,$=q=>document.querySelector(q);
+const setLang=l=>{b.dataset.lang=l;document.documentElement.lang=l;document.documentElement.dataset.lang=l;document.querySelectorAll('.flags button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));try{localStorage.setItem('ici-lang',l)}catch(e){}};
+let l0=null;try{l0=localStorage.getItem('ici-lang')}catch(e){}
+setLang(l0==='it'?'it':'en');document.querySelectorAll('.flags button').forEach(x=>x.onclick=()=>{setLang(x.dataset.l);clueList()});
+const isIt=()=>b.dataset.lang==='it';
+const CW={"h": 12, "w": 9, "words": [["FIRENZE", 8, 0, "A", "Culla del Rinascimento 🎨", "Cradle of the Renaissance 🎨"], ["PALERMO", 5, 3, "D", "Arancine e Teatro Massimo, in Sicilia 🍊", "Arancine and the Teatro Massimo, in Sicily 🍊"], ["CATANIA", 6, 2, "A", "Ai piedi dell'Etna 🌋", "At the foot of Mount Etna 🌋"], ["BOLOGNA", 0, 5, "D", "La Dotta, la Grassa e la Rossa 🍝", "The Learned, the Fat and the Red 🍝"], ["NAPOLI", 5, 8, "D", "Pizza, Vesuvio e sfogliatelle 🍕", "Pizza, Vesuvius and sfogliatelle 🍕"], ["TORINO", 11, 2, "A", "Prima capitale d'Italia, patria del gianduiotto 🍫", "Italy's first capital, home of the gianduiotto 🍫"], ["MILANO", 3, 0, "A", "Il Duomo e la settimana della moda 👗", "The Duomo and fashion week 👗"], ["GENOVA", 1, 2, "A", "Il pesto e la Lanterna 🌿", "Pesto and the Lanterna lighthouse 🌿"], ["ROMA", 1, 0, "D", "La Città Eterna 🏛️", "The Eternal City 🏛️"], ["BARI", 0, 7, "D", "San Nicola e le orecchiette, in Puglia 🌊", "St Nicholas and orecchiette, in Puglia 🌊"]]};
+const grid={},starts={};let n=0;
+const order=[];for(let r=0;r<CW.h;r++)for(let c=0;c<CW.w;c++)order.push([r,c]);
+CW.words.forEach(([w,r,c,d])=>{for(let i=0;i<w.length;i++){const rr=r+(d==='D'?i:0),cc=c+(d==='A'?i:0);grid[rr+','+cc]=w[i]}});
+order.forEach(([r,c])=>{const k=r+','+c;if(CW.words.some(([w,R,C])=>R===r&&C===c))starts[k]=++n});
+const box=$('#cw');box.style.gridTemplateColumns=`repeat(${CW.w},auto)`;
+const inputs={};
+order.forEach(([r,c])=>{const k=r+','+c,d=document.createElement('div');if(grid[k]){d.className='c';if(starts[k])d.innerHTML='<sup>'+starts[k]+'</sup>';const inp=document.createElement('input');inp.maxLength=1;inp.autocomplete='off';inp.setAttribute('aria-label','cella');inp.dataset.k=k;d.appendChild(inp);inputs[k]=inp}box.appendChild(d)});
+let dir='A';
+const wordAt=(k,d)=>CW.words.find(([w,r,c,D])=>D===d&&(()=>{const[R,C]=k.split(',').map(Number);return d==='A'?R===r&&C>=c&&C<c+w.length:C===c&&R>=r&&R<r+w.length})());
+Object.values(inputs).forEach(inp=>{
+ inp.addEventListener('focus',()=>{if(!wordAt(inp.dataset.k,dir))dir=dir==='A'?'D':'A'});
+ inp.addEventListener('input',()=>{inp.value=inp.value.slice(-1).toUpperCase();inp.parentNode.classList.remove('ok','no');if(!inp.value)return;const[r,c]=inp.dataset.k.split(',').map(Number);const nk=dir==='A'?r+','+(c+1):(r+1)+','+c;if(inputs[nk])inputs[nk].focus()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value){const[r,c]=inp.dataset.k.split(',').map(Number);const pk=dir==='A'?r+','+(c-1):(r-1)+','+c;if(inputs[pk]){inputs[pk].focus();inputs[pk].value='';e.preventDefault()}}});
+});
+const clueList=()=>{['A','D'].forEach(d=>{const ol=$(d==='A'?'#cwa':'#cwd');ol.innerHTML='';CW.words.filter(x=>x[3]===d).map(x=>[starts[x[1]+','+x[2]],x]).sort((a,b)=>a[0]-b[0]).forEach(([num,x])=>{const li=document.createElement('li');li.innerHTML='<b>'+num+'</b>'+(isIt()?x[4]:x[5])+' <span style="opacity:.6">('+x[0].length+')</span>';li.style.cursor='pointer';li.onclick=()=>{dir=d;inputs[x[1]+','+x[2]].focus()};ol.appendChild(li)})})};
+clueList();
+const msg=t=>{$('#cwmsg').textContent=t};
+$('#cwcheck').onclick=()=>{let ok=0,tot=0,empty=0;for(const k in inputs){tot++;const v=inputs[k].value;if(!v){empty++;continue}const g=v===grid[k];inputs[k].parentNode.classList.toggle('ok',g);inputs[k].parentNode.classList.toggle('no',!g);if(g)ok++}
+ if(ok===tot)msg(isIt()?'Bravissim*! 🎉 Hai fatto il giro d\'Italia!':'Bravissimo/a! 🎉 You\'ve toured all of Italy!');else msg(isIt()?`${ok} lettere giuste su ${tot}. Forza, ci sei quasi! 💪`:`${ok} of ${tot} letters right. Keep going! 💪`)};
+$('#cwhint').onclick=()=>{const empty=Object.keys(inputs).filter(k=>inputs[k].value!==grid[k]);if(!empty.length)return;const k=empty[Math.floor(Math.random()*empty.length)];inputs[k].value=grid[k];inputs[k].parentNode.classList.add('ok');inputs[k].parentNode.classList.remove('no')};
+$('#cwshow').onclick=()=>{for(const k in inputs){inputs[k].value=grid[k];inputs[k].parentNode.classList.remove('no')}msg(isIt()?'Ecco la soluzione! Quale città vorresti visitare? 🇮🇹':'Here\'s the solution! Which city would you like to visit? 🇮🇹')};
+</script>
+</body>
+</html>
