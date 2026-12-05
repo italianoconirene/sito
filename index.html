@@ -300,8 +300,18 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 .welcome-band::before{top:-59px}
 .welcome-band::after{bottom:-59px;transform:scale(-1,-1);z-index:2}
 .stampband{padding-top:calc(clamp(34px,4.5vw,52px) + 50px)}
-.wavy{position:relative;background:#fdf1d6;margin-top:0;z-index:1}
-.wavy::before{content:"";position:absolute;left:0;right:0;top:-59px;height:60px;background:#fdf1d6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wavy{position:relative;background:#fff3d1;padding-top:calc(clamp(60px,9vw,110px) + 60px)!important}
+.wavy::before{content:"";position:absolute;left:0;right:0;top:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%23f6cfc1' d='M0 0s573.08 140 1280 140V0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media(max-width:700px){.wavy::before{height:60px}}
+.rv .card:nth-child(3n+1){background:#fbcfae!important}.rv .card:nth-child(3n+2){background:#f8d3c6!important}.rv .card:nth-child(3n+3){background:#d9daf3!important}
+.choose{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.choose a{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px 18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:translate .2s,box-shadow .2s;rotate:var(--r)}
+.choose a:hover{translate:0 -5px;box-shadow:6px 9px 0 var(--ink)}
+.choose .em{font-size:34px;display:block;margin-bottom:8px}
+.choose b{font:800 19px/1.2 Archivo,sans-serif;display:block;margin-bottom:6px;color:var(--acc2)}
+.choose .d{font-size:15px;color:var(--mute)}
+#scegli.band{padding-bottom:clamp(20px,3vw,40px)}
+@media(max-width:900px){.choose{grid-template-columns:1fr 1fr}}@media(max-width:480px){.choose{grid-template-columns:1fr}}
 nav .wrap.nv{max-width:none;padding-left:clamp(14px,3vw,36px);padding-right:clamp(14px,3vw,36px)}
 .logo img{transition:width .3s,height .3s}.brand{transition:font-size .3s}
 nav:not(.scrolled) .brand{font-size:clamp(20px,2.4vw,28px)}
@@ -444,6 +454,18 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
   <div class="rv" id="rv" style="margin-top:26px"></div>
   <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div>
+ </div>
+</section>
+
+<section class="band" id="scegli">
+ <div class="wrap">
+  <h2 style="text-align:center"><span lang="en">So… what now? You choose! 👇</span><span lang="it">E adesso? Scegli tu! 👇</span></h2>
+  <div class="choose">
+   <a href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener" style="--r:-1.5deg"><span class="em">☕</span><b><span lang="en">Book your free trial</span><span lang="it">Prenota la prova gratuita</span></b><span class="d"><span lang="en">40 minutes, on me. Let's meet!</span><span lang="it">40 minuti, offro io. Conosciamoci!</span></span></a>
+   <a href="/test" style="--r:1deg"><span class="em">✏️</span><b><span lang="en">Take the level test</span><span lang="it">Fai il test di livello</span></b><span class="d"><span lang="en">15 quick questions, result by email.</span><span lang="it">15 domande veloci, risultato via email.</span></span></a>
+   <a href="/cruciverba" style="--r:-.8deg"><span class="em">🧩</span><b><span lang="en">Play the crossword</span><span lang="it">Gioca al cruciverba</span></b><span class="d"><span lang="en">How well do you know Italy's cities?</span><span lang="it">Quanto conosci le città italiane?</span></span></a>
+   <a href="#newsletter" style="--r:1.6deg"><span class="em">📬</span><b><span lang="en">Join the newsletter</span><span lang="it">Iscriviti alla newsletter</span></b><span class="d"><span lang="en">From my notebook to your inbox.</span><span lang="it">Dal mio quaderno alla tua email.</span></span></a>
+  </div>
  </div>
 </section>
 
