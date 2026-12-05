@@ -293,6 +293,25 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 .welcome-band .l2{font-size:18px}
 .big-quote{font-size:28px;text-align:center}
 }
+
+/* === onde, menu, freccia (5 dic) === */
+.welcome-band{position:relative;margin-top:60px}
+.welcome-band::before,.welcome-band::after{content:"";position:absolute;left:0;right:0;height:60px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.welcome-band::before{top:-59px}
+.welcome-band::after{bottom:-59px;transform:scale(-1,-1);z-index:2}
+.stampband{padding-top:calc(clamp(34px,4.5vw,52px) + 50px)}
+.wavy{position:relative;background:#fdf1d6;margin-top:0;z-index:1}
+.wavy::before{content:"";position:absolute;left:0;right:0;top:-59px;height:60px;background:#fdf1d6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C250 -10 520 10 700 30 S1050 70 1200 10 V60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+nav .wrap.nv{max-width:none;padding-left:clamp(14px,3vw,36px);padding-right:clamp(14px,3vw,36px)}
+.logo img{transition:width .3s,height .3s}.brand{transition:font-size .3s}
+nav:not(.scrolled) .brand{font-size:clamp(20px,2.4vw,28px)}
+nav:not(.scrolled) .logo img{width:64px;height:64px}
+nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px}
+@media(min-width:1001px) and (max-width:1250px){.nv .links{gap:14px!important;font-size:13px!important}nav:not(.scrolled) .brand{font-size:21px}}
+@media(max-width:1000px){nav:not(.scrolled) .brand{font-size:19px}nav:not(.scrolled) .logo img{width:48px;height:48px}}
+.totop{position:fixed;right:18px;bottom:22px;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--acc);color:#fff;font:800 22px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);z-index:200;opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s}
+.totop.show{opacity:1;translate:0 0;pointer-events:auto}
+@media(max-width:700px){.totop{bottom:96px;right:14px;width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -381,7 +400,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 
 <section class="band goals" id="courses">
  <div class="wrap">
-  <h2 lang="en">What brings you to Italian?</h2><h2 lang="it">Cosa ti porta all'italiano?</h2>
+  <h2 lang="en">My courses</h2><h2 lang="it">I miei corsi</h2>
   <p lang="en" class="lead2">Lessons last <b>60 minutes on Zoom</b>, and I can adjust the length based on your preference. Most students prefer <b>once or twice a week</b>.</p>
   <p lang="it" class="lead2">Le lezioni durano <b>60 minuti su Zoom</b>, e posso adattare la durata alle tue preferenze. La maggior parte degli studenti preferisce <b>una o due volte a settimana</b>.</p>
   <div class="chips" id="chips"></div>
@@ -410,7 +429,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
  </div>
 </section>
 
-<section class="band" id="reviews">
+<section class="band wavy" id="reviews">
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
   <div class="rv" id="rv" style="margin-top:26px"></div>
@@ -469,6 +488,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
   <p class="copy">©2026 Italiano con Irene di Irene Troilo · P. IVA 18672131002 · <a href="/privacy">Privacy</a></p>
  </div>
 </footer>
+<button class="totop" id="totop" aria-label="Torna su / Back to top">↑</button>
 <div class="sticky" id="sticky"><a class="btn" href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener"><span lang="en">Book your free trial!</span><span lang="it">Prenota la prova gratuita!</span></a></div>
 
 
@@ -541,5 +561,6 @@ document.querySelectorAll('form').forEach(fm=>{const ck=fm.querySelector('input[
 const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([en])=>st.classList.toggle('show',!en.isIntersecting)).observe(document.querySelector('.hero'));
 }
 </script>
+<script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 </body>
 </html>
