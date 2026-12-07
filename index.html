@@ -352,6 +352,15 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @media(max-width:960px){.choose{grid-template-columns:1fr 1fr;max-width:560px}}
 @media(max-width:700px){.choose{grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.choose b{font-size:34px}.choose .d{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.choose a{transition:none}}
+.gift{display:grid;grid-template-columns:42% 1fr;background:#fff8f0;min-height:460px}
+.gpanel{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;background-color:var(--acc);background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 4.5px,transparent 5px),radial-gradient(circle,rgba(255,255,255,.75) 0 3px,transparent 3.5px);background-size:58px 58px;background-position:0 0,29px 31px}
+.gpanel::after{content:"";position:absolute;top:0;bottom:0;right:-11px;width:22px;background:radial-gradient(circle,var(--acc) 0 11px,transparent 11.5px) 0 0/22px 26px repeat-y}
+.gpanel svg{width:64%;max-width:340px;rotate:-4deg;filter:drop-shadow(0 14px 18px rgba(80,20,0,.25))}
+.gside{padding:56px clamp(22px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gside h2{margin:0}.gside h2 em{font-style:normal;color:var(--acc2)}
+.gside .bow{margin:8px 0 16px 110px}
+.gside p{max-width:480px;margin:0 0 20px}
+@media(max-width:760px){.gift{grid-template-columns:1fr;min-height:0}.gpanel{height:220px}.gpanel::after{top:auto;bottom:-11px;left:0;right:0;width:auto;height:22px;background:radial-gradient(circle,var(--acc) 0 11px,transparent 11.5px) 0 0/26px 22px repeat-x}.gpanel svg{width:56%}.gside{padding:44px 22px 46px}.gside .bow{margin-left:80px}}
 </style>
 </head>
 <body>
@@ -457,6 +466,17 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
   <div class="chips" id="chips"></div>
   <div class="answer" id="answer" aria-live="polite"></div>
   <p class="lvl"><a href="/test"><span lang="en">Not sure about your level? Take the test ✏️</span><span lang="it">Non sai qual è il tuo livello? Fai il test ✏️</span></a></p>
+ </div>
+</section>
+
+<section class="gift" id="regala">
+ <div class="gpanel"><svg viewBox="0 0 300 240" fill="none" stroke="#24277a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 80 L260 60 L272 190 L52 210 Z" fill="#fff8f0"/><path d="M40 80 L160 150 L260 60"/><path d="M150 132 c-14 -18 -36 -10 -26 4 c6 8 20 4 26 -4 c8 -12 30 -18 30 -4 c0 12 -20 10 -30 4 M150 132 l-12 18 M150 132 l14 16" stroke="#e04e1b"/></svg></div>
+ <div class="gside">
+  <h2><span lang="en">Give the gift of <em>Italian</em></span><span lang="it">Regala l'<em>italiano</em></span></h2>
+  <svg class="bow" width="80" height="26" viewBox="0 0 80 26" fill="none" stroke="#24277a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M40 14 C28 2 8 4 12 14 C16 22 30 18 40 14 C50 10 70 4 68 14 C66 24 50 18 40 14 M40 14 l-12 10 M40 14 l12 10"/></svg>
+  <p lang="en">Do you know someone who dreams of speaking Italian? Give them a package of lessons: just send me their email address and I'll send them the gift voucher.</p>
+  <p lang="it">Conosci qualcuno che sogna di parlare italiano? Puoi regalare un pacchetto di lezioni: mandami il suo indirizzo email e il buono regalo glielo mando io.</p>
+  <a class="btn" href="mailto:italianoconirene@gmail.com?subject=Buono%20regalo%20%2F%20Gift%20voucher"><span lang="en">Ask me about a gift voucher</span><span lang="it">Scrivimi per il buono regalo</span></a>
  </div>
 </section>
 
