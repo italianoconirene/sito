@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="https://static.wixstatic.com/media/73e053_6a99496809064cf09484d5f9e5075f1b~mv2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Irene's own words, like a teacher's notebook you're allowed to peek into
    IDEA: the printed book page (orange on pink, ultramarine cover) plus her scrapbook of photos and notes
@@ -313,14 +313,7 @@ h2,.about-h,.faq h2,.faq .note,.bookband .book>div:first-child{text-align:center
 .wavy::before{content:"";position:absolute;left:0;right:0;top:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%23f6cfc1' d='M0 0s573.08 140 1280 140V0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @media(max-width:700px){.wavy::before{height:60px}}
 .rv .card:nth-child(3n+1){background:#fbcfae!important}.rv .card:nth-child(3n+2){background:#f8d3c6!important}.rv .card:nth-child(3n+3){background:#d9daf3!important}
-.choose{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-.choose a{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px 18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:translate .2s,box-shadow .2s;rotate:var(--r)}
-.choose a:hover{translate:0 -5px;box-shadow:6px 9px 0 var(--ink)}
-.choose .em{font-size:34px;display:block;margin-bottom:8px}
-.choose b{font:800 19px/1.2 Archivo,sans-serif;display:block;margin-bottom:6px;color:var(--acc2)}
-.choose .d{font-size:15px;color:var(--mute)}
 #scegli.band{padding-bottom:clamp(20px,3vw,40px)}
-@media(max-width:900px){.choose{grid-template-columns:1fr 1fr}}@media(max-width:480px){.choose{grid-template-columns:1fr}}
 nav .wrap.nv{max-width:none;padding-left:clamp(14px,3vw,36px);padding-right:clamp(14px,3vw,36px)}
 .logo img{transition:width .3s,height .3s}.brand{transition:font-size .3s}
 nav:not(.scrolled) .brand{font-size:clamp(20px,2.4vw,28px)}
@@ -351,6 +344,14 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @media(max-width:1000px){.nv .links{display:none!important}.burger{display:flex}.nv{flex-wrap:nowrap!important;height:68px!important;padding-top:0!important;gap:10px}.nv>.btn{display:none}.flags{margin-left:auto}html{scroll-padding-top:84px!important}}
 @media(min-width:1001px){.drawer{display:none}}
 @media(prefers-reduced-motion:reduce){.drawer,.burger i{transition:none}}
+.choose{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1000px;margin:34px auto 0}
+.choose a{aspect-ratio:1;background:var(--bg);rotate:var(--r);padding:22px 18px;text-decoration:none;color:var(--ink);box-shadow:0 10px 18px -8px rgba(30,20,60,.35);display:flex;flex-direction:column;justify-content:center;text-align:center;transition:rotate .2s,scale .2s}
+.choose a:hover{rotate:0deg;scale:1.04}
+.choose b{font:400 44px/1 'Nanum Pen Script',cursive;display:block;margin-bottom:8px;color:var(--ink)}
+.choose .d{font:400 31px/1.05 'Nanum Pen Script',cursive;color:var(--acc2)}
+@media(max-width:960px){.choose{grid-template-columns:1fr 1fr;max-width:560px}}
+@media(max-width:700px){.choose{grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.choose b{font-size:34px}.choose .d{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.choose a{transition:none}}
 </style>
 </head>
 <body>
@@ -491,10 +492,10 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">So… what now? You choose! 👇</span><span lang="it">E adesso? Scegli tu! 👇</span></h2>
   <div class="choose">
-   <a href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener" style="--r:-1.5deg"><span class="em">☕</span><b><span lang="en">Book your free trial</span><span lang="it">Prenota la prova gratuita</span></b><span class="d"><span lang="en">40 minutes, on me. Let's meet!</span><span lang="it">40 minuti, offro io. Conosciamoci!</span></span></a>
-   <a href="/test" style="--r:1deg"><span class="em">✏️</span><b><span lang="en">Take the level test</span><span lang="it">Fai il test di livello</span></b><span class="d"><span lang="en">15 quick questions, result by email.</span><span lang="it">15 domande veloci, risultato via email.</span></span></a>
-   <a href="/cruciverba" style="--r:-.8deg"><span class="em">🧩</span><b><span lang="en">Play the crossword</span><span lang="it">Gioca al cruciverba</span></b><span class="d"><span lang="en">How well do you know Italy's cities?</span><span lang="it">Quanto conosci le città italiane?</span></span></a>
-   <a href="#newsletter" style="--r:1.6deg"><span class="em">📬</span><b><span lang="en">Join the newsletter</span><span lang="it">Iscriviti alla newsletter</span></b><span class="d"><span lang="en">From my notebook to your inbox.</span><span lang="it">Dal mio quaderno alla tua email.</span></span></a>
+   <a href="https://tidycal.com/italianoconirene/40-minute-meeting" target="_blank" rel="noopener" style="--bg:#fff1a6;--r:-3deg"><b><span lang="en">Free trial</span><span lang="it">Prova gratuita</span></b><span class="d"><span lang="en">40 minutes, on me!</span><span lang="it">40 minuti, offro io!</span></span></a>
+   <a href="/test" style="--bg:#f8d3c6;--r:2deg"><b><span lang="en">Level test</span><span lang="it">Test di livello</span></b><span class="d"><span lang="en">Find out your level</span><span lang="it">Scopri il tuo livello</span></span></a>
+   <a href="/cruciverba" style="--bg:#d9daf3;--r:-1.5deg"><b><span lang="en">Crossword</span><span lang="it">Cruciverba</span></b><span class="d"><span lang="en">Italy's cities</span><span lang="it">Le città italiane</span></span></a>
+   <a href="#newsletter" style="--bg:#fbcfae;--r:3deg"><b>Newsletter</b><span class="d"><span lang="en">From my notebook to your inbox</span><span lang="it">Dal mio quaderno alla tua email</span></span></a>
   </div>
  </div>
 </section>
