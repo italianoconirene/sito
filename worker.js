@@ -11,6 +11,8 @@ const clean = s => String(s || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200)
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === "/google3e86d1813cba04c0.html")
+      return new Response("google-site-verification: google3e86d1813cba04c0.html", { headers: { "content-type": "text/html; charset=utf-8" } });
     const ACTIONS = { "/api/subscribe": "subscribe", "/api/unsubscribe": "unsubscribe", "/api/test": "test" };
     const action = ACTIONS[url.pathname];
     if (action) {
