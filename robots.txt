@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /anteprima
+Disallow: /dopolezione-demo
+Disallow: /disiscriviti
+
+Sitemap: https://italianoconirene.com/sitemap.xml
