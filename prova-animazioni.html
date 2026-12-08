@@ -372,7 +372,29 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 #book{position:relative}#book::before{content:'';position:absolute;left:0;right:0;top:-1px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%23fbe6dd' d='M0 0s573.08 140 1280 140V0z'/%3E%3C/svg%3E") 0 0/100% 100% repeat-x;transform:scaleX(-1);pointer-events:none;z-index:0}
 #book{padding-top:calc(60px + clamp(40px,6vw,80px))!important}@media(max-width:700px){#book::before{height:34px}#book{padding-top:calc(34px + 40px)!important}}
 #newsletter{position:relative}#newsletter::before{content:'';position:absolute;left:calc(50% - 50vw);width:100vw;top:-1px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 140' preserveAspectRatio='none'%3E%3Cpath fill='%232b2e8f' d='M320 28c320 0 320 84 640 84 160 0 240-21 320-42v70H0V70c80-21 160-42 320-42z'/%3E%3C/svg%3E") 0 0/731px 100% repeat-x;transform:scaleY(-1);pointer-events:none;z-index:0}
-#newsletter{padding-top:calc(34px + clamp(40px,6vw,80px))!important}@media(max-width:700px){#newsletter::before{height:24px}#newsletter{padding-top:calc(24px + 40px)!important}}
+#newsletter{padding-top:calc(34px + clamp(16px,2.5vw,30px))!important;padding-bottom:16px!important}#newsletter .nl{margin-top:0}footer{padding-top:30px!important}@media(min-width:701px){footer{padding-bottom:40px!important}}@media(max-width:700px){#newsletter::before{height:24px}#newsletter{padding-top:calc(24px + 16px)!important}}
+</style>
+<style id="hero-c">
+.hv{position:relative;width:min(420px,100%);aspect-ratio:1/1.05;justify-self:center}
+.hc{position:absolute;left:4%;right:4%;bottom:0;aspect-ratio:1;border-radius:50%;background:var(--acc)}
+.hp{position:absolute;left:4%;right:4%;bottom:0;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.hp img{position:absolute;left:0;width:100%;bottom:-8%;height:auto}
+.hn{position:absolute;left:-12%;top:2%;margin:0;font:700 30px/1 Caveat,cursive;color:var(--ink);rotate:-8deg;white-space:nowrap}
+.ha{position:absolute;left:4%;top:12%;width:70px;color:var(--ink)}
+.ha path{stroke-dasharray:140;stroke-dashoffset:0}
+@keyframes up{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@keyframes pop{0%{opacity:0;scale:.4}70%{opacity:1;scale:1.06}100%{scale:1}}
+@keyframes rise{from{opacity:0;translate:0 30%}to{opacity:1;translate:0 0}}
+@keyframes draw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero .w{display:inline-block;animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .w1{animation-delay:.1s}.hero .w2{animation-delay:.35s}.hero .w3{animation-delay:.6s}
+.hc{animation:pop .8s cubic-bezier(.3,1.4,.5,1) .2s both}
+.hp{animation:rise .9s cubic-bezier(.2,.8,.2,1) .55s both}
+.hn{animation:fade .5s ease 1.2s both}.ha path{animation:draw .7s ease 1.35s both}
+.hero .q{animation:up .8s ease .9s both}.hero .cta{animation:up .8s ease 1.1s both}
+@media(max-width:860px){.hero>.hv{order:-1;width:min(260px,70vw);margin:0 auto -6px}.hn{font-size:22px;left:-20%}.ha{width:46px;left:-2%}}
+@media(prefers-reduced-motion:reduce){.hero *,.hc,.hp{animation:none!important}}
 </style>
 </head>
 <body>
@@ -403,7 +425,7 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 <main id="top">
 <section class="wrap hero">
  <div>
-  <h1>Ciao, piacere!<br><span class="o">Io sono Irene</span></h1>
+  <h1><span class="w w1">Ciao,</span> <span class="w w2">piacere!</span><br><span class="o w w3">Io sono Irene</span></h1>
   <div class="q" lang="en"><p>Do you want to <b>learn Italian</b> but don’t know where to start?</p><p>Perhaps your past learning experiences didn’t quite meet your expectations?</p><p>You're in the right place! Here, you'll find a <b>supportive, judgment-free environment</b> where you can learn at your own pace and build <b>confidence</b>.</p></div>
   <div class="q" lang="it"><p>Vuoi <b>imparare l'italiano</b> ma non sai da dove cominciare?</p><p>Forse le tue esperienze passate non sono state all'altezza delle aspettative?</p><p>Sei nel posto giusto! Qui trovi un <b>ambiente accogliente e senza giudizi</b>, dove imparare al tuo ritmo e acquistare <b>sicurezza</b>.</p></div>
   <div class="cta">
@@ -411,8 +433,11 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
    <span class="note" lang="en">40 minutes, on me ☕</span><span class="note" lang="it">40 minuti, offro io ☕</span>
   </div>
  </div>
- <div style="position:relative">
-    <figure class="polar" style="margin:0"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_3428870e0ae24b0ca6404a8a5756eeb4~mv2.jpg/v1/fit/w_700,h_900,q_82/irene.jpg" alt="Irene smiling"><figcaption>Piacere di conoscerti!</figcaption></figure>
+ <div class="hv">
+  <div class="hc"></div>
+  <div class="hp"><img src="https://static.wixstatic.com/media/73e053_3428870e0ae24b0ca6404a8a5756eeb4~mv2.jpg/v1/fit/w_700,h_900,q_82/irene.jpg" alt="Irene smiling"></div>
+  <p class="hn"><span lang="en">Nice to meet you!</span><span lang="it">Piacere di conoscerti!</span></p>
+  <svg class="ha" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8 C30 4 60 18 70 52"/><path d="M58 44 l12 10 4 -15"/></svg>
  </div>
 </section>
 
