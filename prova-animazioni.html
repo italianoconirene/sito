@@ -391,7 +391,7 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 .hero .w1{animation-delay:.1s}.hero .w2{animation-delay:.35s}.hero .w3{animation-delay:.6s}
 .hc{animation:pop .8s cubic-bezier(.3,1.4,.5,1) .2s both}
 .hp{animation:rise .9s cubic-bezier(.2,.8,.2,1) .55s both}
-.hn{animation:fade .5s ease 1.2s both}.ha path{animation:draw .7s ease 1.35s both}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}.hn{animation:write 1.4s linear 1.8s both}.ha path{animation:draw .6s ease 3.3s both}
 .hero .q{animation:up .8s ease .9s both}.hero .cta{animation:up .8s ease 1.1s both}
 @media(max-width:860px){.hero>.hv{order:-1;width:min(260px,70vw);margin:0 auto -6px}.hn{font-size:22px;left:-20%}.ha{width:46px;left:-2%}}
 @media(prefers-reduced-motion:reduce){.hero *,.hc,.hp{animation:none!important}}
