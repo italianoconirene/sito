@@ -396,34 +396,45 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @media(max-width:860px){.hero>.hv{order:-1;width:min(260px,70vw);margin:0 auto -6px}.hn{font-size:22px;left:-20%}.ha{width:46px;left:-2%}}
 @media(prefers-reduced-motion:reduce){.hero *,.hc,.hp{animation:none!important}}
 </style>
-<style id="mosaic-css">
-.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:18px;align-content:start}
-.mt{border-radius:26px;padding:22px 24px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 18px 30px -22px rgba(30,20,60,.45)}
-.mt q{font:700 clamp(17px,1.5vw,21px)/1.35 Karla,sans-serif;quotes:"\201C" "\201D"}
-.mt q::before{content:"\201C";font:800 54px/0 Archivo;color:var(--acc2);display:block;height:26px;margin:14px 0 6px}
-.mt q::after{content:""}
-.mt b{font:800 15px Archivo;margin-top:12px;display:block;color:var(--acc2)}.mt.dark b{color:#ffc39b}.m5 b{color:#fff}.mt .st{color:var(--acc2);letter-spacing:2px;font-size:13px}
-.mt.big q{font-size:clamp(22px,2.2vw,30px);line-height:1.25}
-.mt.dark{background:var(--blue)!important;color:#fbe6dd}.mt.dark q::before,.mt.dark .st{color:#ffc39b}
-.m1{grid-column:1/7;grid-row:1/5;background:var(--blue)}.m2{grid-column:7/10;grid-row:1/4;background:#fbcfae}.m3{grid-column:10/13;grid-row:2/6;background:#f8d3c6}.m4{grid-column:2/7;grid-row:5/8;background:#d9daf3}.m5{grid-column:7/10;grid-row:4/8;background:#f27630;color:#fff}.m5 q::before,.m5 .st{color:#fff3d1}.m6{grid-column:10/13;grid-row:6/10;background:#fff}
-.allrv{text-align:center;margin:30px 0 0}.allrv button{font:800 16px Archivo;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 24px;cursor:pointer}
-@media(max-width:860px){.mosaic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:14px}.mt{grid-column:auto!important;grid-row:auto!important;padding:20px 18px}.m1{grid-column:1/3!important}.m6{grid-column:1/3!important}.mt.big q{font-size:22px}.mt q{font-size:16px}.mt{align-self:start}.m3{margin-top:28px}.m4{margin-top:0}.m5{margin-top:-28px}.m4,.m5{grid-row:auto!important}}
+<style id="cta-gialla">
+a.btn[href*="tidycal"]{background:#ffd75e!important;color:var(--ink)!important;box-shadow:0 0 0 0 rgba(255,215,94,0),0 8px 18px -10px rgba(36,39,122,.5)!important}
+a.btn[href*="tidycal"]:hover{background:#ffcd38!important}
+a.btn[href*="tidycal"]::before,a.btn[href*="tidycal"]::after{border-color:#ffd75e!important}
 </style>
-<style id="mosaic2">
-.mwrap{overflow:hidden;margin:0 -10px}
-.mslides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:0}
-.mslides::-webkit-scrollbar{display:none}
-.mslides>.mosaic{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;padding:6px 10px 24px;box-sizing:border-box;margin-top:20px}
-.mt{cursor:default}.mt .more{font:700 14px Karla;color:inherit;opacity:.8;text-decoration:underline;background:none;border:0;padding:0;margin-top:8px;cursor:pointer;align-self:flex-start}
-.mdlg{border:0;border-radius:24px;max-width:560px;width:calc(100% - 40px);padding:34px 30px 26px;background:#fff8ef;color:var(--ink);box-shadow:0 30px 60px -20px rgba(30,20,60,.5)}
-.mdlg::backdrop{background:rgba(36,39,122,.35)}.mdlg p{font:400 18px/1.6 Karla;margin:0 0 14px}.mdlg b{font:800 16px Archivo;color:var(--acc2)}
-.mdlg button{position:absolute;top:12px;right:14px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
-@media(max-width:860px){.mslides>.mosaic{padding:4px 10px 20px}}
+<style id="corsi-schede">
+.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;text-align:left}
+.ccard{border-radius:24px;padding:24px 24px 20px;display:flex;flex-direction:column;box-shadow:0 18px 30px -24px rgba(30,20,60,.45);transition:translate .2s}
+.ccard:hover{translate:0 -4px}
+.ccard h3{font:800 22px/1.15 Archivo,sans-serif;margin:14px 0 8px;color:var(--ink)}
+.ccard p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--ink)}
+.ccard .cinfo{margin:auto 0 0;padding-top:12px;border-top:1.5px dashed rgba(36,39,122,.3);font:700 14px Karla;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.clab{align-self:flex-start;font:800 12px Archivo;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 11px;border-radius:999px}
+.cc0{background:var(--blue)}.cc0 h3,.cc0 p{color:#fbe6dd}.cc0 .clab{background:#ffd75e;color:var(--ink)}.cc0 .cinfo{border-color:rgba(251,230,221,.35)}
+.cc1{background:#fbcfae}.cc2{background:#d9daf3}.cc3{background:#f8d3c6}.cc4{background:#fff3d1}.cc5{background:#f6cfc1}
+@media(max-width:900px){.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ccards{grid-template-columns:1fr;gap:14px}.ccard{padding:20px 20px 16px}.ccard h3{font-size:20px;margin:10px 0 6px}}
 </style>
-<style id="mosaic3">
-.mosaic.four .m2{grid-column:7/13;grid-row:1/4}.mosaic.four .m3{grid-column:7/11;grid-row:4/8}.mosaic.four .m4{grid-column:2/7;grid-row:5/8}
-.flav .rv{padding-top:30px;padding-bottom:40px}.flav .card:nth-child(4n+1){rotate:-1.5deg}.flav .card:nth-child(4n+2){rotate:1deg;margin-top:28px}.flav .card:nth-child(4n+3){rotate:-.5deg;margin-top:10px}.flav .card:nth-child(4n){rotate:1.5deg;margin-top:34px}
-.flav .card:nth-child(4n+1){background:var(--blue)!important;color:#fbe6dd}.flav .card:nth-child(4n+1) .who{color:#ffc39b}.flav .rv{align-items:flex-start}
+<style id="about-extra">
+.vmap{position:relative;max-width:620px;margin:6px auto 34px}
+.vmap svg{width:100%;height:auto;display:block}
+.vmd{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.2s ease .3s}
+html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
+.vl{position:absolute;font:700 clamp(22px,3vw,30px)/1 Caveat,cursive;color:var(--ink);translate:-50% 0}
+.v1{left:15%;top:84%}.v2{left:50%;top:-8%;translate:-50% -60%}.v3{left:85%;top:80%}
+@media(min-width:861px){.stop:has(.pstack){grid-template-columns:300px 1fr}}.pstack{position:relative;max-width:220px;margin-bottom:60px}
+.pstack .p2{position:absolute;width:150px;max-width:none;right:-62px;bottom:-70px;transform:rotate(7deg)!important;padding:8px 8px 34px;z-index:2}
+.pstack .p2 img{aspect-ratio:4/5}
+.pstack .p2 figcaption{font-size:20px;bottom:6px}
+@media(max-width:860px){.pstack{margin:0 auto 70px;translate:-30px 0}.pstack .p2{right:-90px;width:140px}}
+@media(prefers-reduced-motion:reduce){.vmd{transition:none;stroke-dashoffset:0}}
+</style>
+<style id="frame-c">
+.frame{background:transparent!important;padding:0!important;border-radius:34px!important;outline:2px solid rgba(36,39,122,.18);outline-offset:6px;box-shadow:0 40px 60px -30px rgba(20,20,60,.55)!important}
+.frame::before{display:none!important}
+.frame iframe{border-radius:34px!important}
+@keyframes galleggia{0%,100%{translate:0 0;rotate:2deg}50%{translate:0 -20px;rotate:-1.5deg}}
+.frame{animation:galleggia 4.5s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){.frame{animation:none!important}}
 </style>
 </head>
 <body>
@@ -482,6 +493,13 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 <section class="band" id="about" style="background:var(--paper2)">
  <div class="wrap">
   <h2 class="about-h"><span lang="en">About me &amp; my philosophy</span><span lang="it">Chi sono e la mia filosofia</span></h2>
+  <div class="vmap" data-a="up"><svg viewBox="0 0 600 150" fill="none" aria-hidden="true">
+   <defs><mask id="vmm"><path class="vmd" d="M90 112 C150 30 230 26 300 38 C380 50 455 60 510 104" stroke="#fff" stroke-width="8" fill="none"/></mask></defs>
+   <path d="M90 112 C150 30 230 26 300 38 C380 50 455 60 510 104" stroke="#24277a" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" mask="url(#vmm)"/>
+   <g fill="#e04e1b"><circle cx="90" cy="112" r="8"/><circle cx="300" cy="38" r="8"/><circle cx="510" cy="104" r="8"/></g>
+   <g fill="#fff8ef"><circle cx="90" cy="112" r="3"/><circle cx="300" cy="38" r="3"/><circle cx="510" cy="104" r="3"/></g>
+  </svg>
+  <span class="vl v1"><span lang="en">Rome</span><span lang="it">Roma</span></span><span class="vl v2"><span lang="en">London</span><span lang="it">Londra</span></span><span class="vl v3">Vienna</span></div>
   <div class="stop">
    <figure class="polar"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_52dedc9816fa4ddf8557a40c78a3f5c8~mv2.jpg/v1/fit/w_440,h_580,q_80/rome-sea.jpg" alt="Irene by the sea near Rome, under a wall of bougainvillea" loading="lazy"><figcaption lang="en">Santa Severa, near Rome</figcaption><figcaption lang="it">Santa Severa, vicino Roma</figcaption></figure>
    <div><p lang="en">Ciao! I am Irene, <b>a certified teacher of Italian as a second language</b> (DITALS, University for Foreigners of Siena) with <b>over 6 years of experience</b> offering personalised, <b>online Italian lessons</b> to learners of all levels. I am originally from <b>Rome</b>, where I graduated in Modern Literature (Lettere Moderne) at Sapienza University with 110/110 cum laude, with a bachelor's thesis in English literature.</p>
@@ -497,7 +515,7 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
    </div>
   </div>
   <div class="stop">
-   <figure class="polar"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_556cb37490dd40a0b540231aa0fc0545~mv2.jpg/v1/fit/w_440,h_580,q_80/vienna.jpg" alt="Irene in Vienna, with the green dome of the Hofburg behind her" loading="lazy"><figcaption lang="en">Vienna, a new chapter</figcaption><figcaption lang="it">Vienna, un nuovo capitolo</figcaption></figure>
+   <div class="pstack"><figure class="polar"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_556cb37490dd40a0b540231aa0fc0545~mv2.jpg/v1/fit/w_440,h_580,q_80/vienna.jpg" alt="Irene in Vienna, with the green dome of the Hofburg behind her" loading="lazy"><figcaption lang="en">Vienna, a new chapter</figcaption><figcaption lang="it">Vienna, un nuovo capitolo</figcaption></figure><figure class="polar p2"><span class="tape"></span><img src="/img/vienna-arcimboldo.webp" alt="Irene smiling next to an Arcimboldo painting in a Vienna museum" loading="lazy"><figcaption lang="en">hello, Arcimboldo!</figcaption><figcaption lang="it">ciao, Arcimboldo!</figcaption></figure></div>
    <div><p lang="en">Now I split my time between <b>Rome</b> and <b>Vienna</b>, for a new chapter of my life… and who knows where the next stop will be!</p>
     <p lang="it">Ora divido il mio tempo tra <b>Roma</b> e <b>Vienna</b>, per un nuovo capitolo della mia vita… e chissà qual è la prossima tappa!</p>
    </div>
@@ -571,12 +589,8 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 <section class="band wavy" id="reviews">
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
-  <div class="mwrap"><div class="mslides" id="mslides"></div></div>
-  <div class="rv-nav" id="mnav"><button class="ar" id="mp" aria-label="Previous">←</button><div><div class="dots" id="md"></div><div class="count" id="mc"></div></div><button class="ar" id="mn" aria-label="Next">→</button></div>
-  <p class="allrv" id="allwrap" hidden><button type="button" id="showall"><span lang="en">Read all the reviews</span><span lang="it">Leggi tutte le recensioni</span> <span id="nrv"></span></button></p>
-  <div id="rvall" hidden><div class="rv" id="rv" style="margin-top:26px"></div>
-  <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div></div>
-  <dialog id="mdlg" class="mdlg"><p id="mdt"></p><b id="mdn"></b><button type="button" id="mdx" aria-label="Close">✕</button></dialog>
+  <div class="rv" id="rv" style="margin-top:26px"></div>
+  <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div>
  </div>
 </section>
 
@@ -672,9 +686,9 @@ const COURSES=[
 ];
 const showGoal=i=>{document.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));const c=COURSES[i];
  $('#answer').innerHTML=`<h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><a class="btn" href="${TIDY}" target="_blank" rel="noopener">${bi("Let's talk in a free trial","Parliamone nella prova gratuita")}</a>`};
-$('#chips').innerHTML=COURSES.map((c,i)=>`<button class="chip" data-i="${i}">${bi(c[0],c[1])}</button>`).join('');
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>showGoal(+c.dataset.i)));
-showGoal(0);
+const LAB=[['Most popular','Il più scelto'],['For two','In due'],['Ages 6+','Dai 6 anni'],['Great for school','Utile a scuola'],['GCSE · B1 · CILS','GCSE · B1 · CILS'],['Before you go','Prima di partire']];
+$('#chips').className='ccards';$('#chips').innerHTML=COURSES.map((c,i)=>`<article class="ccard cc${i%6}"><span class="clab">${bi(LAB[i][0],LAB[i][1])}</span><h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><p class="cinfo">60 min · Zoom</p></article>`).join('');
+$('#answer').hidden=true;
 const dlf=$('#dlframe');
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x.dataset.go===b.dataset.go));if(b.classList.contains('go'))dlf.scrollIntoView({behavior:'smooth',block:'center'});try{const t=dlf.contentDocument.querySelector('[data-v="'+b.dataset.go+'"]');if(t)t.click()}catch(e){}}));
 
@@ -718,29 +732,7 @@ const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([
 </script>
 <script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 <script>(()=>{const b=document.getElementById('burger'),d=document.getElementById('drawer');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!d.classList.contains('open'));d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script>
-<script>(()=>{const R=window.ICI.reviews;
-const cur=[[15,'I had almost given up learning Italian until my friend recommended Irene to me. … With her help, my confidence in speaking Italian has grown a lot.'],[2,'Time flies at each lesson, and I really look forward to each session!'],[5,'She tailors her lessons to our needs and makes grammar more fun than any teacher I’ve had before. No mean achievement!'],[8,'La mia bambina di 7 anni è contentissima con Irene 😃 … A volte parla italiano anche con me 🥹'],[4,'She put me at ease straight away and got me chatting in Italian from the get-go.'],[1,'Una professionista di altissimo livello, che unisce una straordinaria competenza a serietà, sensibilità ed empatia.']];
-const used=new Set(cur.map(c=>c[0]));
-const ex=t=>{t=t.replace(/\s+/g,' ').trim();const ss=t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t];let o='';for(const x of ss){if((o+x).length>165)break;o+=x}if(!o){o=t.slice(0,150);o=o.slice(0,o.lastIndexOf(' '))+'…'}return o.trim()};
-const items=cur.concat(R.map((r,i)=>[i,null]).filter(x=>!used.has(x[0])).map(x=>[x[0],ex(R[x[0]][1])]));
-const MODE=(new URLSearchParams(location.search).get('m')||'a').toLowerCase();
-const cls=['m1 big dark','m2','m3','m4','m5','m6'];
-if(MODE==='b'){document.querySelector('.mwrap').hidden=true;document.getElementById('mnav').style.display='none';document.getElementById('rvall').hidden=false;document.getElementById('rvall').classList.add('flav');return;}
-const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-const PER=MODE==='c'?4:6;const pages=[];const src=MODE==='a'?items.slice(0,6):items;for(let i=0;i<src.length;i+=PER)pages.push(src.slice(i,i+PER));
-if(MODE==='a'){document.getElementById('mnav').style.display='none';const w=document.getElementById('allwrap');w.hidden=false;document.getElementById('nrv').textContent='('+R.length+')';document.getElementById('showall').onclick=()=>{document.getElementById('rvall').hidden=false;w.remove()}}
-const S=document.getElementById('mslides');
-S.innerHTML=pages.map(p=>`<div class="mosaic${PER===4?' four':''}">${p.map((it,k)=>{const full=R[it[0]][1].replace(/\s+/g,' ').trim();const cut=MODE!=='a'&&it[1]!==full;return `<figure class="mt ${cls[k]}" style="margin:0"><q>${esc(it[1])}</q>${cut?`<button class="more" type="button" data-i="${it[0]}">${document.documentElement.dataset.lang==='it'?'Leggi tutto':'Read more'}</button>`:''}<figcaption><span class="st">★★★★★</span><b>${esc(R[it[0]][0])}</b></figcaption></figure>`}).join('')}</div>`).join('');
-const dots=document.getElementById('md'),cnt=document.getElementById('mc');
-dots.innerHTML=pages.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
-const go=i=>S.scrollTo({left:i*S.clientWidth});const idx=()=>Math.round(S.scrollLeft/S.clientWidth);
-const upd=()=>{const i=idx();[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent=(i+1)+' / '+pages.length};
-S.addEventListener('scroll',()=>{clearTimeout(S._t);S._t=setTimeout(upd,60)},{passive:true});upd();
-document.getElementById('mp').onclick=()=>go(Math.max(0,idx()-1));document.getElementById('mn').onclick=()=>go(Math.min(pages.length-1,idx()+1));
-[...dots.children].forEach((d,k)=>d.onclick=()=>go(k));
-const dl=document.getElementById('mdlg');S.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const r=R[b.dataset.i];document.getElementById('mdt').textContent=r[1];document.getElementById('mdn').textContent=r[0];dl.showModal()});
-document.getElementById('mdx').onclick=()=>dl.close();dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
-})();</script>
+
 <style>
 html.anim [data-a]{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.anim [data-a=up]{translate:0 46px}html.anim [data-a=down]{translate:0 -40px}
@@ -758,10 +750,10 @@ const run=()=>{
  tag('#about h2','up');
  document.querySelectorAll('#about .stop').forEach(s=>{const r=s.classList.contains('rev');s.querySelectorAll(':scope>figure').forEach(f=>f.dataset.a=r?'right':'left');s.querySelectorAll(':scope>div').forEach(d=>d.dataset.a='up')});
  grp('#method .method',':scope>*','up',.15);
- grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.08);
+ grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.1);
  tag('#regala .gpanel svg','left');grp('#regala .gside',':scope>*','up',.12);
  grp('#dopolezione .dl',':scope>div','up',.2);
- tag('#reviews h2','up');grp('#mslides .mosaic:first-child',':scope>*','up',.12);tag('#reviews .rv-nav','up');
+ tag('#reviews h2','up');tag('#rv','up');tag('#reviews .rv-nav','up');
  tag('#scegli h2','up');grp('#scegli .choose',':scope>a','down',.15);
  grp('#faq .faq',':scope>*','up',.15);grp('#faqs',':scope>details','up',.07);
  grp('#book .book',':scope>*','up',.15);
