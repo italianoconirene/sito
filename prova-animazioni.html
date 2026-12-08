@@ -397,7 +397,7 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @media(prefers-reduced-motion:reduce){.hero *,.hc,.hp{animation:none!important}}
 </style>
 <style id="mosaic-css">
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(58px,auto);gap:18px;margin-top:34px}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:18px;align-content:start}
 .mt{border-radius:26px;padding:22px 24px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 18px 30px -22px rgba(30,20,60,.45)}
 .mt q{font:700 clamp(17px,1.5vw,21px)/1.35 Karla,sans-serif;quotes:"\201C" "\201D"}
 .mt q::before{content:"\201C";font:800 54px/0 Archivo;color:var(--acc2);display:block;height:26px;margin:14px 0 6px}
@@ -407,7 +407,18 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 .mt.dark{background:var(--blue)!important;color:#fbe6dd}.mt.dark q::before,.mt.dark .st{color:#ffc39b}
 .m1{grid-column:1/7;grid-row:1/5;background:var(--blue)}.m2{grid-column:7/10;grid-row:1/4;background:#fbcfae}.m3{grid-column:10/13;grid-row:2/6;background:#f8d3c6}.m4{grid-column:2/7;grid-row:5/8;background:#d9daf3}.m5{grid-column:7/10;grid-row:4/8;background:#f27630;color:#fff}.m5 q::before,.m5 .st{color:#fff3d1}.m6{grid-column:10/13;grid-row:6/10;background:#fff}
 .allrv{text-align:center;margin:30px 0 0}.allrv button{font:800 16px Archivo;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 24px;cursor:pointer}
-@media(max-width:860px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:14px}.mt{grid-column:auto!important;grid-row:auto!important;padding:20px 18px}.m1{grid-column:1/3!important}.m6{grid-column:1/3!important}.mt.big q{font-size:22px}.mt q{font-size:16px}.mt{align-self:start}.m3{margin-top:28px}.m4{margin-top:0}.m5{margin-top:-28px}.m4,.m5{grid-row:auto!important}}
+@media(max-width:860px){.mosaic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:14px}.mt{grid-column:auto!important;grid-row:auto!important;padding:20px 18px}.m1{grid-column:1/3!important}.m6{grid-column:1/3!important}.mt.big q{font-size:22px}.mt q{font-size:16px}.mt{align-self:start}.m3{margin-top:28px}.m4{margin-top:0}.m5{margin-top:-28px}.m4,.m5{grid-row:auto!important}}
+</style>
+<style id="mosaic2">
+.mwrap{overflow:hidden;margin:0 -10px}
+.mslides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:0}
+.mslides::-webkit-scrollbar{display:none}
+.mslides>.mosaic{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;padding:6px 10px 24px;box-sizing:border-box;margin-top:20px}
+.mt{cursor:default}.mt .more{font:700 14px Karla;color:inherit;opacity:.8;text-decoration:underline;background:none;border:0;padding:0;margin-top:8px;cursor:pointer;align-self:flex-start}
+.mdlg{border:0;border-radius:24px;max-width:560px;width:calc(100% - 40px);padding:34px 30px 26px;background:#fff8ef;color:var(--ink);box-shadow:0 30px 60px -20px rgba(30,20,60,.5)}
+.mdlg::backdrop{background:rgba(36,39,122,.35)}.mdlg p{font:400 18px/1.6 Karla;margin:0 0 14px}.mdlg b{font:800 16px Archivo;color:var(--acc2)}
+.mdlg button{position:absolute;top:12px;right:14px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+@media(max-width:860px){.mslides>.mosaic{padding:4px 10px 20px}}
 </style>
 </head>
 <body>
@@ -555,12 +566,10 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 <section class="band wavy" id="reviews">
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
-  <div class="mosaic" id="mosaic"></div>
-  <p class="allrv"><button type="button" id="showall"><span lang="en">Read all the reviews</span><span lang="it">Leggi tutte le recensioni</span> <span id="nrv"></span></button></p>
-  <div id="rvall" hidden>
-  <div class="rv" id="rv" style="margin-top:26px"></div>
-  <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div>
-  </div>
+  <div class="mwrap"><div class="mslides" id="mslides"></div></div>
+  <div class="rv-nav"><button class="ar" id="mp" aria-label="Previous">←</button><div><div class="dots" id="md"></div><div class="count" id="mc"></div></div><button class="ar" id="mn" aria-label="Next">→</button></div>
+  <div hidden><div class="rv" id="rv"></div><button id="rp"></button><div id="rd"></div><div id="rc"></div><button id="rn"></button></div>
+  <dialog id="mdlg" class="mdlg"><p id="mdt"></p><b id="mdn"></b><button type="button" id="mdx" aria-label="Close">✕</button></dialog>
  </div>
 </section>
 
@@ -703,15 +712,25 @@ const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([
 <script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 <script>(()=>{const b=document.getElementById('burger'),d=document.getElementById('drawer');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!d.classList.contains('open'));d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script>
 <script>(()=>{const R=window.ICI.reviews;
-const T=[['m1 big dark','I had almost given up learning Italian until my friend recommended Irene to me. … With her help, my confidence in speaking Italian has grown a lot.','Beatrice B.'],
-['m2','Time flies at each lesson, and I really look forward to each session!','Victoria A.'],
-['m3','She tailors her lessons to our needs and makes grammar more fun than any teacher I’ve had before. No mean achievement!','Jose N.'],
-['m4','La mia bambina di 7 anni è contentissima con Irene 😃 … A volte parla italiano anche con me 🥹','Carolyn S. H.'],
-['m5','She put me at ease straight away and got me chatting in Italian from the get-go.','Bella R.'],
-['m6','Una professionista di altissimo livello, che unisce una straordinaria competenza a serietà, sensibilità ed empatia.','Anna Maria G.']];
-document.getElementById('mosaic').innerHTML=T.map(t=>`<figure class="mt ${t[0]}" style="margin:0"><q>${t[1]}</q><figcaption><span class="st">★★★★★</span><b>${t[2]}</b></figcaption></figure>`).join('');
-document.getElementById('nrv').textContent='('+R.length+')';
-const b=document.getElementById('showall'),all=document.getElementById('rvall');b.onclick=()=>{all.hidden=false;b.parentElement.remove()};})();</script>
+const cur=[[15,'I had almost given up learning Italian until my friend recommended Irene to me. … With her help, my confidence in speaking Italian has grown a lot.'],[2,'Time flies at each lesson, and I really look forward to each session!'],[5,'She tailors her lessons to our needs and makes grammar more fun than any teacher I’ve had before. No mean achievement!'],[8,'La mia bambina di 7 anni è contentissima con Irene 😃 … A volte parla italiano anche con me 🥹'],[4,'She put me at ease straight away and got me chatting in Italian from the get-go.'],[1,'Una professionista di altissimo livello, che unisce una straordinaria competenza a serietà, sensibilità ed empatia.']];
+const used=new Set(cur.map(c=>c[0]));
+const ex=t=>{t=t.replace(/\s+/g,' ').trim();const ss=t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t];let o='';for(const x of ss){if((o+x).length>165)break;o+=x}if(!o){o=t.slice(0,150);o=o.slice(0,o.lastIndexOf(' '))+'…'}return o.trim()};
+const items=cur.concat(R.map((r,i)=>[i,null]).filter(x=>!used.has(x[0])).map(x=>[x[0],ex(R[x[0]][1])]));
+const cls=['m1 big dark','m2','m3','m4','m5','m6'];
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const pages=[];for(let i=0;i<items.length;i+=6)pages.push(items.slice(i,i+6));
+const S=document.getElementById('mslides');
+S.innerHTML=pages.map(p=>`<div class="mosaic">${p.map((it,k)=>{const full=R[it[0]][1].replace(/\s+/g,' ').trim();const cut=it[1]!==full;return `<figure class="mt ${cls[k]}" style="margin:0"><q>${esc(it[1])}</q>${cut?`<button class="more" type="button" data-i="${it[0]}">${document.documentElement.dataset.lang==='it'?'Leggi tutto':'Read more'}</button>`:''}<figcaption><span class="st">★★★★★</span><b>${esc(R[it[0]][0])}</b></figcaption></figure>`}).join('')}</div>`).join('');
+const dots=document.getElementById('md'),cnt=document.getElementById('mc');
+dots.innerHTML=pages.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
+const go=i=>S.scrollTo({left:i*S.clientWidth});const idx=()=>Math.round(S.scrollLeft/S.clientWidth);
+const upd=()=>{const i=idx();[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent=(i+1)+' / '+pages.length};
+S.addEventListener('scroll',()=>{clearTimeout(S._t);S._t=setTimeout(upd,60)},{passive:true});upd();
+document.getElementById('mp').onclick=()=>go(Math.max(0,idx()-1));document.getElementById('mn').onclick=()=>go(Math.min(pages.length-1,idx()+1));
+[...dots.children].forEach((d,k)=>d.onclick=()=>go(k));
+const dl=document.getElementById('mdlg');S.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const r=R[b.dataset.i];document.getElementById('mdt').textContent=r[1];document.getElementById('mdn').textContent=r[0];dl.showModal()});
+document.getElementById('mdx').onclick=()=>dl.close();dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
+})();</script>
 <style>
 html.anim [data-a]{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.anim [data-a=up]{translate:0 46px}html.anim [data-a=down]{translate:0 -40px}
@@ -732,7 +751,7 @@ const run=()=>{
  grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.08);
  tag('#regala .gpanel svg','left');grp('#regala .gside',':scope>*','up',.12);
  grp('#dopolezione .dl',':scope>div','up',.2);
- tag('#reviews h2','up');grp('#mosaic',':scope>*','up',.12);tag('#rv','up');tag('#reviews .rv-nav','up');
+ tag('#reviews h2','up');grp('#mslides .mosaic:first-child',':scope>*','up',.12);tag('#reviews .rv-nav','up');
  tag('#scegli h2','up');grp('#scegli .choose',':scope>a','down',.15);
  grp('#faq .faq',':scope>*','up',.15);grp('#faqs',':scope>details','up',.07);
  grp('#book .book',':scope>*','up',.15);
