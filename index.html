@@ -646,5 +646,38 @@ const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([
 </script>
 <script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 <script>(()=>{const b=document.getElementById('burger'),d=document.getElementById('drawer');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!d.classList.contains('open'));d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script>
+<style>
+html.anim [data-a]{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.anim [data-a=up]{translate:0 46px}html.anim [data-a=down]{translate:0 -40px}
+html.anim [data-a=left]{translate:-60px 0}html.anim [data-a=right]{translate:60px 0}
+html.anim [data-a].in{opacity:1;translate:0 0}
+@media(max-width:700px){html.anim [data-a=left]{translate:-30px 0}html.anim [data-a=right]{translate:30px 0}}
+</style>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const R=document.documentElement;
+const tag=(sel,a,step=0,max=6)=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.closest('.hero'))return;el.dataset.a=a;if(step)el.style.setProperty('--d',(Math.min(i,max)*step)+'s')});
+const grp=(parent,kids,a,step=.15)=>document.querySelectorAll(parent).forEach(p=>p.querySelectorAll(kids).forEach((el,i)=>{el.dataset.a=a;el.style.setProperty('--d',(Math.min(i,6)*step)+'s')}));
+const run=()=>{
+ grp('.stamps',':scope>*','up',.15);
+ tag('#about h2','up');
+ document.querySelectorAll('#about .stop').forEach(s=>{const r=s.classList.contains('rev');s.querySelectorAll(':scope>figure').forEach(f=>f.dataset.a=r?'right':'left');s.querySelectorAll(':scope>div').forEach(d=>d.dataset.a='up')});
+ grp('#method .method',':scope>*','up',.15);
+ grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.08);
+ tag('#regala .gpanel svg','left');grp('#regala .gside',':scope>*','up',.12);
+ grp('#dopolezione .dl',':scope>div','up',.2);
+ tag('#reviews h2','up');tag('#rv','up');tag('#reviews .rv-nav','up');
+ tag('#scegli h2','up');grp('#scegli .choose',':scope>a','down',.15);
+ grp('#faq .faq',':scope>*','up',.15);grp('#faqs',':scope>details','up',.07);
+ grp('#book .book',':scope>*','up',.15);
+ grp('#newsletter',':scope>*','up',.15);
+ R.classList.add('anim');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ document.querySelectorAll('[data-a]').forEach(el=>io.observe(el));
+ addEventListener('hashchange',()=>document.querySelectorAll('[data-a]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}));
+};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();})();
+</script>
 </body>
+
 </html>
