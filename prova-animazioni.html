@@ -420,6 +420,11 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 .mdlg button{position:absolute;top:12px;right:14px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
 @media(max-width:860px){.mslides>.mosaic{padding:4px 10px 20px}}
 </style>
+<style id="mosaic3">
+.mosaic.four .m2{grid-column:7/13;grid-row:1/4}.mosaic.four .m3{grid-column:7/11;grid-row:4/8}.mosaic.four .m4{grid-column:2/7;grid-row:5/8}
+.flav .rv{padding-top:30px;padding-bottom:40px}.flav .card:nth-child(4n+1){rotate:-1.5deg}.flav .card:nth-child(4n+2){rotate:1deg;margin-top:28px}.flav .card:nth-child(4n+3){rotate:-.5deg;margin-top:10px}.flav .card:nth-child(4n){rotate:1.5deg;margin-top:34px}
+.flav .card:nth-child(4n+1){background:var(--blue)!important;color:#fbe6dd}.flav .card:nth-child(4n+1) .who{color:#ffc39b}.flav .rv{align-items:flex-start}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -567,8 +572,10 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
   <div class="mwrap"><div class="mslides" id="mslides"></div></div>
-  <div class="rv-nav"><button class="ar" id="mp" aria-label="Previous">←</button><div><div class="dots" id="md"></div><div class="count" id="mc"></div></div><button class="ar" id="mn" aria-label="Next">→</button></div>
-  <div hidden><div class="rv" id="rv"></div><button id="rp"></button><div id="rd"></div><div id="rc"></div><button id="rn"></button></div>
+  <div class="rv-nav" id="mnav"><button class="ar" id="mp" aria-label="Previous">←</button><div><div class="dots" id="md"></div><div class="count" id="mc"></div></div><button class="ar" id="mn" aria-label="Next">→</button></div>
+  <p class="allrv" id="allwrap" hidden><button type="button" id="showall"><span lang="en">Read all the reviews</span><span lang="it">Leggi tutte le recensioni</span> <span id="nrv"></span></button></p>
+  <div id="rvall" hidden><div class="rv" id="rv" style="margin-top:26px"></div>
+  <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div></div>
   <dialog id="mdlg" class="mdlg"><p id="mdt"></p><b id="mdn"></b><button type="button" id="mdx" aria-label="Close">✕</button></dialog>
  </div>
 </section>
@@ -716,11 +723,14 @@ const cur=[[15,'I had almost given up learning Italian until my friend recommend
 const used=new Set(cur.map(c=>c[0]));
 const ex=t=>{t=t.replace(/\s+/g,' ').trim();const ss=t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t];let o='';for(const x of ss){if((o+x).length>165)break;o+=x}if(!o){o=t.slice(0,150);o=o.slice(0,o.lastIndexOf(' '))+'…'}return o.trim()};
 const items=cur.concat(R.map((r,i)=>[i,null]).filter(x=>!used.has(x[0])).map(x=>[x[0],ex(R[x[0]][1])]));
+const MODE=(new URLSearchParams(location.search).get('m')||'a').toLowerCase();
 const cls=['m1 big dark','m2','m3','m4','m5','m6'];
+if(MODE==='b'){document.querySelector('.mwrap').hidden=true;document.getElementById('mnav').style.display='none';document.getElementById('rvall').hidden=false;document.getElementById('rvall').classList.add('flav');return;}
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-const pages=[];for(let i=0;i<items.length;i+=6)pages.push(items.slice(i,i+6));
+const PER=MODE==='c'?4:6;const pages=[];const src=MODE==='a'?items.slice(0,6):items;for(let i=0;i<src.length;i+=PER)pages.push(src.slice(i,i+PER));
+if(MODE==='a'){document.getElementById('mnav').style.display='none';const w=document.getElementById('allwrap');w.hidden=false;document.getElementById('nrv').textContent='('+R.length+')';document.getElementById('showall').onclick=()=>{document.getElementById('rvall').hidden=false;w.remove()}}
 const S=document.getElementById('mslides');
-S.innerHTML=pages.map(p=>`<div class="mosaic">${p.map((it,k)=>{const full=R[it[0]][1].replace(/\s+/g,' ').trim();const cut=it[1]!==full;return `<figure class="mt ${cls[k]}" style="margin:0"><q>${esc(it[1])}</q>${cut?`<button class="more" type="button" data-i="${it[0]}">${document.documentElement.dataset.lang==='it'?'Leggi tutto':'Read more'}</button>`:''}<figcaption><span class="st">★★★★★</span><b>${esc(R[it[0]][0])}</b></figcaption></figure>`}).join('')}</div>`).join('');
+S.innerHTML=pages.map(p=>`<div class="mosaic${PER===4?' four':''}">${p.map((it,k)=>{const full=R[it[0]][1].replace(/\s+/g,' ').trim();const cut=MODE!=='a'&&it[1]!==full;return `<figure class="mt ${cls[k]}" style="margin:0"><q>${esc(it[1])}</q>${cut?`<button class="more" type="button" data-i="${it[0]}">${document.documentElement.dataset.lang==='it'?'Leggi tutto':'Read more'}</button>`:''}<figcaption><span class="st">★★★★★</span><b>${esc(R[it[0]][0])}</b></figcaption></figure>`}).join('')}</div>`).join('');
 const dots=document.getElementById('md'),cnt=document.getElementById('mc');
 dots.innerHTML=pages.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
 const go=i=>S.scrollTo({left:i*S.clientWidth});const idx=()=>Math.round(S.scrollLeft/S.clientWidth);
