@@ -396,6 +396,19 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @media(max-width:860px){.hero>.hv{order:-1;width:min(260px,70vw);margin:0 auto -6px}.hn{font-size:22px;left:-20%}.ha{width:46px;left:-2%}}
 @media(prefers-reduced-motion:reduce){.hero *,.hc,.hp{animation:none!important}}
 </style>
+<style id="mosaic-css">
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(58px,auto);gap:18px;margin-top:34px}
+.mt{border-radius:26px;padding:22px 24px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 18px 30px -22px rgba(30,20,60,.45)}
+.mt q{font:700 clamp(17px,1.5vw,21px)/1.35 Karla,sans-serif;quotes:"\201C" "\201D"}
+.mt q::before{content:"\201C";font:800 54px/0 Archivo;color:var(--acc2);display:block;height:26px;margin:14px 0 6px}
+.mt q::after{content:""}
+.mt b{font:800 15px Archivo;margin-top:12px;display:block;color:var(--acc2)}.mt.dark b{color:#ffc39b}.m5 b{color:#fff}.mt .st{color:var(--acc2);letter-spacing:2px;font-size:13px}
+.mt.big q{font-size:clamp(22px,2.2vw,30px);line-height:1.25}
+.mt.dark{background:var(--blue)!important;color:#fbe6dd}.mt.dark q::before,.mt.dark .st{color:#ffc39b}
+.m1{grid-column:1/7;grid-row:1/5;background:var(--blue)}.m2{grid-column:7/10;grid-row:1/4;background:#fbcfae}.m3{grid-column:10/13;grid-row:2/6;background:#f8d3c6}.m4{grid-column:2/7;grid-row:5/8;background:#d9daf3}.m5{grid-column:7/10;grid-row:4/8;background:#f27630;color:#fff}.m5 q::before,.m5 .st{color:#fff3d1}.m6{grid-column:10/13;grid-row:6/10;background:#fff}
+.allrv{text-align:center;margin:30px 0 0}.allrv button{font:800 16px Archivo;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 24px;cursor:pointer}
+@media(max-width:860px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:14px}.mt{grid-column:auto!important;grid-row:auto!important;padding:20px 18px}.m1{grid-column:1/3!important}.m6{grid-column:1/3!important}.mt.big q{font-size:22px}.mt q{font-size:16px}.mt{align-self:start}.m3{margin-top:28px}.m4{margin-top:0}.m5{margin-top:-28px}.m4,.m5{grid-row:auto!important}}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -542,8 +555,12 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 <section class="band wavy" id="reviews">
  <div class="wrap">
   <h2 style="text-align:center"><span lang="en">In my students' words</span><span lang="it">Con le parole dei miei studenti</span></h2>
+  <div class="mosaic" id="mosaic"></div>
+  <p class="allrv"><button type="button" id="showall"><span lang="en">Read all the reviews</span><span lang="it">Leggi tutte le recensioni</span> <span id="nrv"></span></button></p>
+  <div id="rvall" hidden>
   <div class="rv" id="rv" style="margin-top:26px"></div>
   <div class="rv-nav"><button class="ar" id="rp" aria-label="Previous">←</button><div><div class="dots" id="rd"></div><div class="count" id="rc"></div></div><button class="ar" id="rn" aria-label="Next">→</button></div>
+  </div>
  </div>
 </section>
 
@@ -685,6 +702,16 @@ const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([
 </script>
 <script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 <script>(()=>{const b=document.getElementById('burger'),d=document.getElementById('drawer');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!d.classList.contains('open'));d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script>
+<script>(()=>{const R=window.ICI.reviews;
+const T=[['m1 big dark','I had almost given up learning Italian until my friend recommended Irene to me. … With her help, my confidence in speaking Italian has grown a lot.','Beatrice B.'],
+['m2','Time flies at each lesson, and I really look forward to each session!','Victoria A.'],
+['m3','She tailors her lessons to our needs and makes grammar more fun than any teacher I’ve had before. No mean achievement!','Jose N.'],
+['m4','La mia bambina di 7 anni è contentissima con Irene 😃 … A volte parla italiano anche con me 🥹','Carolyn S. H.'],
+['m5','She put me at ease straight away and got me chatting in Italian from the get-go.','Bella R.'],
+['m6','Una professionista di altissimo livello, che unisce una straordinaria competenza a serietà, sensibilità ed empatia.','Anna Maria G.']];
+document.getElementById('mosaic').innerHTML=T.map(t=>`<figure class="mt ${t[0]}" style="margin:0"><q>${t[1]}</q><figcaption><span class="st">★★★★★</span><b>${t[2]}</b></figcaption></figure>`).join('');
+document.getElementById('nrv').textContent='('+R.length+')';
+const b=document.getElementById('showall'),all=document.getElementById('rvall');b.onclick=()=>{all.hidden=false;b.parentElement.remove()};})();</script>
 <style>
 html.anim [data-a]{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.anim [data-a=up]{translate:0 46px}html.anim [data-a=down]{translate:0 -40px}
@@ -705,7 +732,7 @@ const run=()=>{
  grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.08);
  tag('#regala .gpanel svg','left');grp('#regala .gside',':scope>*','up',.12);
  grp('#dopolezione .dl',':scope>div','up',.2);
- tag('#reviews h2','up');tag('#rv','up');tag('#reviews .rv-nav','up');
+ tag('#reviews h2','up');grp('#mosaic',':scope>*','up',.12);tag('#rv','up');tag('#reviews .rv-nav','up');
  tag('#scegli h2','up');grp('#scegli .choose',':scope>a','down',.15);
  grp('#faq .faq',':scope>*','up',.15);grp('#faqs',':scope>details','up',.07);
  grp('#book .book',':scope>*','up',.15);
