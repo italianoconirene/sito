@@ -469,6 +469,14 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 .welcome-band .fl:nth-child(3){font-size:.42em;vertical-align:.9em}.welcome-band .fl:nth-child(4){font-size:.5em;vertical-align:.1em}
 .wm-pe{opacity:.9}
 </style>
+<style id="regala-joy">
+.gpanel>svg:not(.gburst){animation:lwig 4.6s ease-in-out 1s infinite;transform-origin:50% 60%}
+@keyframes lwig{0%,100%{rotate:-4deg;scale:1}4%{rotate:4deg}8%{rotate:-8deg}12%{rotate:5deg}16%{rotate:-4deg}30%{rotate:-4deg}34%{rotate:5deg}38%{rotate:-8deg}42%{rotate:4deg}46%{rotate:-4deg;scale:1}52%{scale:1.08}58%{scale:1}}
+.gburst{position:absolute;width:min(86%,420px);left:50%;top:50%;translate:-50% -50%;pointer-events:none;opacity:0;scale:.4;animation:joy 4.6s ease-out 1s infinite;z-index:0;filter:none!important;rotate:0deg!important}
+@keyframes joy{0%,46%{opacity:0;scale:.4;rotate:0deg}52%{opacity:1;scale:1}66%{opacity:0;scale:1.25;rotate:12deg}100%{opacity:0}}
+.gpanel>svg:not(.gburst){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.gpanel>svg,.gburst{animation:none!important}.gburst{display:none}}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -589,7 +597,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 </section>
 
 <section class="gift" id="regala">
- <div class="gpanel"><svg viewBox="0 0 300 240" fill="none" stroke="#24277a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 80 L260 60 L272 190 L52 210 Z" fill="#fff8f0"/><path d="M40 80 L160 150 L260 60"/><path d="M150 132 c-14 -18 -36 -10 -26 4 c6 8 20 4 26 -4 c8 -12 30 -18 30 -4 c0 12 -20 10 -30 4 M150 132 l-12 18 M150 132 l14 16" stroke="#e04e1b"/></svg></div>
+ <div class="gpanel"><svg class="gburst" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="142.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="136.4" y1="121.0" x2="167.5" y2="139.0"/><line x1="121.0" y1="136.4" x2="139.0" y2="167.5"/><line x1="100.0" y1="142.0" x2="100.0" y2="178.0"/><line x1="79.0" y1="136.4" x2="61.0" y2="167.5"/><line x1="63.6" y1="121.0" x2="32.5" y2="139.0"/><line x1="58.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="63.6" y1="79.0" x2="32.5" y2="61.0"/><line x1="79.0" y1="63.6" x2="61.0" y2="32.5"/><line x1="100.0" y1="58.0" x2="100.0" y2="22.0"/><line x1="121.0" y1="63.6" x2="139.0" y2="32.5"/><line x1="136.4" y1="79.0" x2="167.5" y2="61.0"/></g><g fill="#fff3d1"><path transform="translate(186.0 126.6) scale(1)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/><path transform="translate(115.3 188.7) scale(0.7)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/><path transform="translate(22.9 146.4) scale(1.1)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/><path transform="translate(23.7 52.3) scale(0.8)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/><path transform="translate(107.9 10.3) scale(1)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/><path transform="translate(179.7 58.2) scale(0.7)" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/></g></svg><svg viewBox="0 0 300 240" fill="none" stroke="#24277a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 80 L260 60 L272 190 L52 210 Z" fill="#fff8f0"/><path d="M40 80 L160 150 L260 60"/><path d="M150 132 c-14 -18 -36 -10 -26 4 c6 8 20 4 26 -4 c8 -12 30 -18 30 -4 c0 12 -20 10 -30 4 M150 132 l-12 18 M150 132 l14 16" stroke="#e04e1b"/></svg></div>
  <div class="gside">
   <h2><span lang="en">Give the gift of <em>Italian</em></span><span lang="it">Regala l'<em>italiano</em></span></h2>
   <svg class="bow" width="80" height="26" viewBox="0 0 80 26" fill="none" stroke="#24277a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M40 14 C28 2 8 4 12 14 C16 22 30 18 40 14 C50 10 70 4 68 14 C66 24 50 18 40 14 M40 14 l-12 10 M40 14 l12 10"/></svg>
