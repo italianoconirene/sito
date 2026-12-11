@@ -428,6 +428,19 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 .welcome-band .fl:nth-child(3){font-size:.42em;vertical-align:.9em}.welcome-band .fl:nth-child(4){font-size:.5em;vertical-align:.1em}
 .wm-pe{opacity:.9}
 </style>
+<style id="corsi-schede">
+.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;text-align:left}
+.ccard{border-radius:24px;padding:24px 24px 20px;display:flex;flex-direction:column;box-shadow:0 18px 30px -24px rgba(30,20,60,.45);transition:translate .2s}
+.ccard:hover{translate:0 -4px}
+.ccard h3{font:800 22px/1.15 Archivo,sans-serif;margin:14px 0 8px;color:var(--ink)}
+.ccard p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--ink)}
+.ccard .cinfo{margin:auto 0 0;padding-top:12px;border-top:1.5px dashed rgba(36,39,122,.3);font:700 14px Karla;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.clab{align-self:flex-start;font:800 12px Archivo;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 11px;border-radius:999px}
+.cc0{background:var(--blue)}.cc0 h3,.cc0 p{color:#fbe6dd}.cc0 .clab{background:#ffd75e;color:var(--ink)}.cc0 .cinfo{border-color:rgba(251,230,221,.35)}
+.cc1{background:#fbcfae}.cc2{background:#d9daf3}.cc3{background:#f8d3c6}.cc4{background:#fff3d1}.cc5{background:#f6cfc1}
+@media(max-width:900px){.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ccards{grid-template-columns:1fr;gap:14px}.ccard{padding:20px 20px 16px}.ccard h3{font-size:20px;margin:10px 0 6px}}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -665,13 +678,13 @@ const COURSES=[
  ['Kids (6+)','Bambini (dai 6 anni)','Games, songs, stories and quizzes, so children speak Italian naturally.','Giochi, canzoni, storie e quiz, così i bambini parlano italiano in modo naturale.'],
  ['Teens','Adolescenti','Italian through their passions, with more confidence at school too.',"L'italiano attraverso le loro passioni, con più sicurezza anche a scuola."],
  ['Exams & certifications','Esami e certificazioni','GCSE, IGCSE, B1 citizenship, PLIDA, CILS, CELI: focused preparation, mock tests and a final revision before the exam.',"GCSE, IGCSE, B1 per la cittadinanza, PLIDA, CILS, CELI: preparazione mirata, simulazioni e un ripasso finale prima dell'esame."],
- ['A trip to Italy','Un viaggio in Italia','Jump-start your basics and enhance your upcoming trip to sunny Italy.','Basi solide in poco tempo, per goderti di più il tuo prossimo viaggio in Italia.']
+ ['Intensive course before a trip to Italy','Corso intensivo prima di un viaggio in Italia','Specifically tailored to make the most of your upcoming trip: the words and phrases you\'ll really need, so you can enjoy sunny Italy to the full.',"Pensato apposta per sfruttare al massimo il tuo prossimo viaggio: le parole e le frasi che ti serviranno davvero, per goderti l'Italia fino in fondo."]
 ];
 const showGoal=i=>{document.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));const c=COURSES[i];
  $('#answer').innerHTML=`<h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><a class="btn" href="${TIDY}" target="_blank" rel="noopener">${bi("Let's talk in a free trial","Parliamone nella prova gratuita")}</a>`};
-$('#chips').innerHTML=COURSES.map((c,i)=>`<button class="chip" data-i="${i}">${bi(c[0],c[1])}</button>`).join('');
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>showGoal(+c.dataset.i)));
-showGoal(0);
+const LAB=[['Most popular','Il più scelto'],['For two','In due'],['Ages 6+','Dai 6 anni'],['Great for school','Utile a scuola'],['GCSE · B1 · CILS','GCSE · B1 · CILS'],['Before you go','Prima di partire']];
+$('#chips').className='ccards';$('#chips').innerHTML=COURSES.map((c,i)=>`<article class="ccard cc${i%6}"><span class="clab">${bi(LAB[i][0],LAB[i][1])}</span><h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><p class="cinfo">60 min · Zoom</p></article>`).join('');
+$('#answer').hidden=true;
 const dlf=$('#dlframe');
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x.dataset.go===b.dataset.go));if(b.classList.contains('go'))dlf.scrollIntoView({behavior:'smooth',block:'center'});try{const t=dlf.contentDocument.querySelector('[data-v="'+b.dataset.go+'"]');if(t)t.click()}catch(e){}}));
 
@@ -742,7 +755,7 @@ const run=()=>{
  tag('#about h2','up');
  document.querySelectorAll('#about .stop').forEach(s=>{const r=s.classList.contains('rev');s.querySelectorAll(':scope>figure').forEach(f=>f.dataset.a=r?'right':'left');s.querySelectorAll(':scope>div').forEach(d=>d.dataset.a='up')});
  grp('#method .method',':scope>*','up',.15);
- grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.08);
+ grp('#courses .wrap',':scope>h2,:scope>p','up',.1);grp('#chips',':scope>*','up',.1);
  tag('#regala .gpanel svg','left');grp('#regala .gside',':scope>*','up',.12);
  grp('#dopolezione .dl',':scope>div','up',.2);
  tag('#reviews h2','up');tag('#rv','up');tag('#reviews .rv-nav','up');
