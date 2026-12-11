@@ -463,6 +463,11 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 .wm .andiamo{cursor:default}.wm .andiamo:hover .rk{animation:launch 1.2s ease-in-out 1}
 @media(prefers-reduced-motion:reduce){.wm *,.wm-sky *{animation:none!important;opacity:1!important;translate:none!important;scale:none!important;rotate:none!important}.wm-sky{display:none}}
 </style>
+<style id="welcome-magic2">
+.welcome-band .fl{color:#ffd75e;font-size:.62em;vertical-align:.35em;margin-left:.08em;text-shadow:0 0 14px rgba(255,215,94,.8)}
+.welcome-band .fl:nth-child(3){font-size:.42em;vertical-align:.9em}.welcome-band .fl:nth-child(4){font-size:.5em;vertical-align:.1em}
+.wm-pe{opacity:.9}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -508,7 +513,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
  </div>
 </section>
 
-<section class="welcome-band"><div class="wrap"><p><b class="bv"><span class="bvw">Benvenut*!</span> <span class="fl">🌸</span><span class="fl">🌸</span><span class="fl">🌸</span></b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo! <span class="rk">🚀</span></b></p></div></section>
+<section class="welcome-band"><div class="wrap"><p><b class="bv"><span class="bvw">Benvenut*!</span> <span class="fl">✦</span><span class="fl">✦</span><span class="fl">✦</span></b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo! <span class="rk">🚀</span></b></p></div></section>
 
 <section class="stampband"><div class="wrap stamps">
  <div class="stamp"><span><big>DITALS</big><span lang="en">certified teacher</span><span lang="it">insegnante certificata</span></span></div>
@@ -765,7 +770,7 @@ const w=b.querySelector('.bvw');w.innerHTML=[...w.textContent].map((c,i)=>c===' 
 b.querySelectorAll('.fl').forEach((f,j)=>f.style.setProperty('--j',j));
 const sky=document.createElement('div');sky.className='wm-sky';let h='';
 for(let i=0;i<22;i++)h+=`<span class="wm-st" style="left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${8+Math.random()*14}px;--t:${2.2+Math.random()*2.5}s;--d:${Math.random()*4}s">✦</span>`;
-for(let i=0;i<7;i++)h+=`<span class="wm-pe" style="left:${Math.random()*95}%;--s:${12+Math.random()*10}px;--t:${8+Math.random()*7}s;--d:${Math.random()*9}s;--x:${-60+Math.random()*120}px">🌸</span>`;
+const C=['#ffd75e','#24277a','#f8d3c6','#fff8ef'];for(let i=0;i<16;i++){const w=6+Math.random()*6,r=Math.random()<.4;h+=`<span class="wm-pe" style="left:${Math.random()*97}%;width:${w}px;height:${r?w:w*1.8}px;border-radius:${r?'50%':'2px'};background:${C[i%4]};--t:${7+Math.random()*7}s;--d:${Math.random()*9}s;--x:${-70+Math.random()*140}px"></span>`}
 sky.innerHTML=h;b.prepend(sky);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('wgo');return}
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){b.classList.add('wgo');io.disconnect()}},{threshold:.35});io.observe(b);})();</script>
