@@ -472,7 +472,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 <style id="regala-joy">
 .gpanel>svg:not(.gburst){animation:lwig 4.6s ease-in-out 1s infinite;transform-origin:50% 60%}
 @keyframes lwig{0%,100%{rotate:-4deg;scale:1}4%{rotate:4deg}8%{rotate:-8deg}12%{rotate:5deg}16%{rotate:-4deg}30%{rotate:-4deg}34%{rotate:5deg}38%{rotate:-8deg}42%{rotate:4deg}46%{rotate:-4deg;scale:1}52%{scale:1.08}58%{scale:1}}
-.gburst{position:absolute;width:min(86%,420px);left:50%;top:50%;translate:-50% -50%;pointer-events:none;opacity:0;scale:.4;animation:joy 4.6s ease-out 1s infinite;z-index:0;filter:none!important;rotate:0deg!important}
+.gpanel .gburst{position:absolute;inset:0;margin:auto;width:min(86%,420px);height:min(86%,420px);max-width:none;translate:none!important;pointer-events:none;opacity:0;scale:.4;animation:joy 4.6s ease-out 1s infinite;z-index:0;filter:none!important;rotate:0deg!important}
 @keyframes joy{0%,46%{opacity:0;scale:.4;rotate:0deg}52%{opacity:1;scale:1}66%{opacity:0;scale:1.25;rotate:12deg}100%{opacity:0}}
 .gpanel>svg:not(.gburst){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.gpanel>svg,.gburst{animation:none!important}.gburst{display:none}}
