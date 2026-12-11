@@ -436,6 +436,33 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 .frame{animation:galleggia 4.5s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){.frame{animation:none!important}}
 </style>
+<style id="welcome-magic">
+
+.welcome-band .wrap{position:relative;z-index:1}
+.wm-sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.wm-st{position:absolute;color:#fff3d1;font-size:var(--s,14px);opacity:0;animation:twk var(--t,3s) ease-in-out var(--d,0s) infinite}
+@keyframes twk{0%,100%{opacity:0;scale:.3;rotate:0deg}45%{opacity:1;scale:1;rotate:45deg}60%{opacity:.9;scale:.9}}
+.wm-pe{position:absolute;top:-30px;font-size:var(--s,16px);opacity:.85;animation:fall var(--t,9s) linear var(--d,0s) infinite}
+@keyframes fall{0%{translate:0 -20px;rotate:0deg;opacity:0}10%{opacity:.9}100%{translate:var(--x,40px) 420px;rotate:360deg;opacity:0}}
+.wm .bvw .ch{display:inline-block;opacity:0;translate:0 30px;scale:.3;rotate:-25deg}
+.wm.wgo .bvw .ch{animation:chIn .7s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*70ms) forwards,wave 3.2s ease-in-out calc(1.4s + var(--i)*110ms) infinite}
+@keyframes chIn{to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+@keyframes wave{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.wm .fl{display:inline-block;opacity:0;scale:0}
+.wm.wgo .fl{animation:bloom .9s cubic-bezier(.3,1.7,.5,1) calc(.8s + var(--j)*180ms) forwards,sway 4s ease-in-out calc(2s + var(--j)*300ms) infinite}
+@keyframes bloom{0%{opacity:0;scale:0;rotate:-180deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes sway{0%,100%{rotate:-10deg}50%{rotate:12deg}}
+.wm .l2,.wm .andiamo{opacity:0;translate:0 18px}
+.wm.wgo .l2{animation:upIn .8s ease 1.4s forwards}
+.wm.wgo .andiamo{animation:popIn .7s cubic-bezier(.3,1.7,.5,1) 2.1s forwards}
+@keyframes upIn{to{opacity:1;translate:0 0}}
+@keyframes popIn{0%{opacity:0;translate:0 18px;scale:.5}100%{opacity:1;translate:0 0;scale:1}}
+.wm .rk{display:inline-block}
+.wm.wgo .rk{animation:launch 4s ease-in-out 3s infinite}
+@keyframes launch{0%,70%,100%{translate:0 0;rotate:0deg}78%{translate:3px -3px;rotate:-8deg}86%{translate:14px -16px;rotate:8deg;opacity:1}90%{translate:22px -26px;opacity:0}91%{translate:-10px 10px;opacity:0}100%{opacity:1}}
+.wm .andiamo{cursor:default}.wm .andiamo:hover .rk{animation:launch 1.2s ease-in-out 1}
+@media(prefers-reduced-motion:reduce){.wm *,.wm-sky *{animation:none!important;opacity:1!important;translate:none!important;scale:none!important;rotate:none!important}.wm-sky{display:none}}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -481,7 +508,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
  </div>
 </section>
 
-<section class="welcome-band"><div class="wrap"><p><b class="bv">Benvenut*! 🌸🌸🌸</b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo!🚀</b></p></div></section>
+<section class="welcome-band"><div class="wrap"><p><b class="bv"><span class="bvw">Benvenut*!</span> <span class="fl">🌸</span><span class="fl">🌸</span><span class="fl">🌸</span></b><span class="l2"><span lang="en">This is the start of your learning journey✨ shall we do it together?</span><span lang="it">Questo è l'inizio del tuo viaggio nell'italiano✨ lo facciamo insieme?</span></span><b class="andiamo">Andiamo! <span class="rk">🚀</span></b></p></div></section>
 
 <section class="stampband"><div class="wrap stamps">
  <div class="stamp"><span><big>DITALS</big><span lang="en">certified teacher</span><span lang="it">insegnante certificata</span></span></div>
@@ -733,6 +760,15 @@ const st=$('#sticky');if(window.IntersectionObserver)new IntersectionObserver(([
 <script>(()=>{const nav=document.querySelector('nav'),tt=document.getElementById('totop');const f=()=>{nav.classList.toggle('scrolled',scrollY>40);tt.classList.toggle('show',scrollY>500)};addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();</script>
 <script>(()=>{const b=document.getElementById('burger'),d=document.getElementById('drawer');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!d.classList.contains('open'));d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script>
 
+<script>(()=>{const b=document.querySelector('.welcome-band');if(!b)return;b.classList.add('wm');
+const w=b.querySelector('.bvw');w.innerHTML=[...w.textContent].map((c,i)=>c===' '?' ':`<span class="ch" style="--i:${i}">${c}</span>`).join('');
+b.querySelectorAll('.fl').forEach((f,j)=>f.style.setProperty('--j',j));
+const sky=document.createElement('div');sky.className='wm-sky';let h='';
+for(let i=0;i<22;i++)h+=`<span class="wm-st" style="left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${8+Math.random()*14}px;--t:${2.2+Math.random()*2.5}s;--d:${Math.random()*4}s">✦</span>`;
+for(let i=0;i<7;i++)h+=`<span class="wm-pe" style="left:${Math.random()*95}%;--s:${12+Math.random()*10}px;--t:${8+Math.random()*7}s;--d:${Math.random()*9}s;--x:${-60+Math.random()*120}px">🌸</span>`;
+sky.innerHTML=h;b.prepend(sky);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('wgo');return}
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){b.classList.add('wgo');io.disconnect()}},{threshold:.35});io.observe(b);})();</script>
 <style>
 html.anim [data-a]{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.anim [data-a=up]{translate:0 46px}html.anim [data-a=down]{translate:0 -40px}
