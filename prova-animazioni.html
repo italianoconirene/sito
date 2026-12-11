@@ -412,7 +412,8 @@ a.btn[href*="tidycal"]::before,a.btn[href*="tidycal"]::after{border-color:#ffd75
 .cc0{background:var(--blue)}.cc0 h3,.cc0 p{color:#fbe6dd}.cc0 .clab{background:#ffd75e;color:var(--ink)}.cc0 .cinfo{border-color:rgba(251,230,221,.35)}
 .cc1{background:#fbcfae}.cc2{background:#d9daf3}.cc3{background:#f8d3c6}.cc4{background:#fff3d1}.cc5{background:#f6cfc1}
 @media(max-width:900px){.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.ccards{grid-template-columns:1fr;gap:14px}.ccard{padding:20px 20px 16px}.ccard h3{font-size:20px;margin:10px 0 6px}}
+@media(max-width:560px){.ccards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -20px 0;padding:4px 20px 18px;scrollbar-width:none}.ccards::-webkit-scrollbar{display:none}.ccard{flex:0 0 78%;scroll-snap-align:center;padding:20px 20px 16px}.ccard h3{font-size:20px;margin:10px 0 6px}.ccard p{font-size:15px}.cswipe{display:block!important}}
+.cswipe{display:none;text-align:center;font:700 22px Caveat,cursive;color:var(--acc2);margin:2px 0 0}
 </style>
 <style id="about-extra">
 .vmap{position:relative;max-width:620px;margin:6px auto 34px}
@@ -720,7 +721,7 @@ const showGoal=i=>{document.querySelectorAll('.chip').forEach((c,k)=>c.setAttrib
  $('#answer').innerHTML=`<h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><a class="btn" href="${TIDY}" target="_blank" rel="noopener">${bi("Let's talk in a free trial","Parliamone nella prova gratuita")}</a>`};
 const LAB=[['Most popular','Il più scelto'],['For two','In due'],['Ages 6+','Dai 6 anni'],['Great for school','Utile a scuola'],['GCSE · B1 · CILS','GCSE · B1 · CILS'],['Before you go','Prima di partire']];
 $('#chips').className='ccards';$('#chips').innerHTML=COURSES.map((c,i)=>`<article class="ccard cc${i%6}"><span class="clab">${bi(LAB[i][0],LAB[i][1])}</span><h3>${bi(c[0],c[1])}</h3><p>${bi(c[2],c[3])}</p><p class="cinfo">60 min · Zoom</p></article>`).join('');
-$('#answer').hidden=true;
+$('#answer').hidden=true;$('#chips').insertAdjacentHTML('afterend',`<p class="cswipe">${bi('swipe to see all the courses →','scorri per vedere tutti i corsi →')}</p>`);
 const dlf=$('#dlframe');
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x.dataset.go===b.dataset.go));if(b.classList.contains('go'))dlf.scrollIntoView({behavior:'smooth',block:'center'});try{const t=dlf.contentDocument.querySelector('[data-v="'+b.dataset.go+'"]');if(t)t.click()}catch(e){}}));
 
