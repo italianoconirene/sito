@@ -479,6 +479,14 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 @keyframes stick{0%{opacity:0;scale:2.4;rotate:-25deg}60%{opacity:1;scale:.88;rotate:4deg}100%{opacity:1;scale:1;rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.gpanel>svg,.gpanel .fiocco{animation:none!important}.gpanel .fiocco{opacity:1}}
 </style>
+<style id="nl-foto">
+.nl.nlp{display:grid;grid-template-columns:230px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.nlbody{display:grid;gap:22px}
+.nlpol{margin:0;background:#fff;padding:10px 10px 44px;position:relative;box-shadow:0 18px 34px -18px rgba(30,20,60,.45);rotate:-3deg}
+.nlpol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.nlpol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 24px Caveat,cursive;color:var(--ink)}
+@media(max-width:700px){.nl.nlp{grid-template-columns:1fr}.nlpol{width:190px;justify-self:center}}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -558,7 +566,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
    </div>
   </div>
   <div class="stop">
-   <div class="pstack"><figure class="polar"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_556cb37490dd40a0b540231aa0fc0545~mv2.jpg/v1/fit/w_440,h_580,q_80/vienna.jpg" alt="Irene in Vienna, with the green dome of the Hofburg behind her" loading="lazy"><figcaption lang="en">Vienna, a new chapter</figcaption><figcaption lang="it">Vienna, un nuovo capitolo</figcaption></figure><figure class="polar p2"><span class="tape"></span><img src="/img/vienna-arcimboldo.webp" alt="Irene smiling next to an Arcimboldo painting in a Vienna museum" loading="lazy"><figcaption lang="en">hello, Arcimboldo!</figcaption><figcaption lang="it">ciao, Arcimboldo!</figcaption></figure></div>
+   <div class="pstack"><figure class="polar"><span class="tape"></span><img src="https://static.wixstatic.com/media/73e053_556cb37490dd40a0b540231aa0fc0545~mv2.jpg/v1/fit/w_440,h_580,q_80/vienna.jpg" alt="Irene in Vienna, with the green dome of the Hofburg behind her" loading="lazy"><figcaption lang="en">Vienna, a new chapter</figcaption><figcaption lang="it">Vienna, un nuovo capitolo</figcaption></figure></div>
    <div><p lang="en">Now I split my time between <b>Rome</b> and <b>Vienna</b>, for a new chapter of my life… and who knows where the next stop will be!</p>
     <p lang="it">Ora divido il mio tempo tra <b>Roma</b> e <b>Vienna</b>, per un nuovo capitolo della mia vita… e chissà qual è la prossima tappa!</p>
    </div>
@@ -673,7 +681,9 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 </section>
 
 <section class="wrap" id="newsletter" style="padding-top:clamp(50px,7vw,90px);padding-bottom:clamp(50px,7vw,90px)">
- <div class="nl">
+ <div class="nl nlp">
+  <figure class="nlpol"><img src="/img/vienna-arcimboldo.webp" alt="Irene smiling next to an Arcimboldo painting in a Vienna museum" loading="lazy"><figcaption lang="en">hello, Arcimboldo!</figcaption><figcaption lang="it">ciao, Arcimboldo!</figcaption></figure>
+  <div class="nlbody">
   <div><h2 style="font-size:clamp(28px,3.6vw,40px)">📬 <span lang="en">From my notebook to your inbox</span><span lang="it">Dal mio quaderno alla tua email</span></h2>
    <p style="margin:12px 0 0" lang="en">Stories, new words and my tips: an article, a song, a podcast, a recipe.</p>
    <p style="margin:12px 0 0" lang="it">Storie, parole nuove e i miei consigli: un articolo, una canzone, un podcast, una ricetta.</p></div>
@@ -685,6 +695,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
    <button class="btn" type="submit"><span lang="en">Subscribe</span><span lang="it">Iscriviti</span></button>
    <p class="msg" id="nlm" aria-live="polite"></p>
   </form>
+  </div>
  </div>
 </section>
 </main>
