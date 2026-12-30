@@ -113,12 +113,34 @@ u{text-decoration-color:var(--or);text-decoration-thickness:2px}
 .pop button{border-radius:999px;padding:12px;font-weight:800;border:2px solid var(--or);background:#fff}
 :focus-visible{outline:3px solid #ffb48f;outline-offset:2px}
 header{padding:30px 18px 20px 30px!important}header h1{margin:0!important}
+.gt{width:100%;border-collapse:separate;border-spacing:4px;font-size:14.5px;line-height:1.35}
+.gt th{border-radius:10px;padding:8px 6px;color:#fff;font-weight:800;letter-spacing:.04em}
+.gt th.av{background:#ef7d2e}.gt th.es{background:#3d73c7}
+.gt td{background:#fff;border-radius:10px;padding:8px;vertical-align:top}
+.gt td:nth-child(2){background:#fdebdc}.gt td:nth-child(3){background:#e2ebfa}
+.gt td.lab{background:none;color:var(--soft);font-weight:700;font-size:13px;padding:8px 2px;white-space:nowrap}
+.gt i{font-style:italic}
+.fin{position:relative;overflow:hidden;padding:18px 4px 8px}
+.fin .big{font-size:56px;margin:4px 0;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.fin .msg{font-weight:700;margin:0 0 14px}
+@keyframes pop{0%{scale:.3;opacity:0}100%{scale:1;opacity:1}}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),330px) rotate(var(--r));opacity:0}}
+.col-btn{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fin .rw{background:var(--or);color:#fff;border:0;border-radius:16px;padding:12px 18px;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;animation:pulse 1.6s ease-in-out infinite}
+.fin .rw small{font-weight:700;font-size:11px;opacity:.9;letter-spacing:.04em;text-transform:uppercase}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,102,48,.45)}50%{box-shadow:0 0 0 10px rgba(255,102,48,0)}}
+.fin .send{background:#fff;color:var(--or2);border:2px solid var(--or2);border-radius:16px;padding:11px 18px;font-weight:800;font-size:16px;transition:background .3s,color .3s}
+.fin .send.main{background:var(--or);border-color:var(--or);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.fin .send.sent{background:var(--green);border-color:var(--green);color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.fin .book{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--soft);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <h1>Il cornetto? Con la crema, grazie! 🥐</h1>
+ <h1>Un macchiato e un cornetto con la crema, grazie! 🥐</h1>
 </header>
 
 <div class="tabs" role="tablist">
@@ -132,12 +154,13 @@ header{padding:30px 18px 20px 30px!important}header h1{margin:0!important}
  <div class="sec"><h2>Parole</h2><div class="cards" id="parole"></div><p class="hintline">tocca per girare 🔄</p></div>
  <div class="sec"><h2>Espressioni</h2><div class="cards" id="espr"></div><p class="hintline">tocca per girare 🔄</p></div>
  <div class="sec"><h2>Grammatica: il passato prossimo</h2>
-  <div class="gram">
-   <div class="gbox av"><h3>AVERE + participio</h3><p>Il participio non cambia.</p>
-    <i>Ho visitat<span class="end">o</span> un museo.</i><i>Abbiamo mangiat<span class="end">o</span> la carbonara.</i><i>Ho conosciut<span class="end">o</span> Giulia.</i></div>
-   <div class="gbox es"><h3>ESSERE + participio</h3><p>Il participio si accorda con il soggetto.</p>
-    <i>Io (Chloe) sono andat<span class="end">a</span> a Roma.</i><i>Mio fratello è venut<span class="end">o</span> con me.</i><i>Giulia e io siamo rimast<span class="end">e</span> in contatto.</i></div>
-  </div>
+  <table class="gt">
+  <thead><tr><th></th><th class="av">AVERE</th><th class="es">ESSERE</th></tr></thead>
+  <tbody>
+  <tr><td class="lab">ausiliare</td><td>ho, hai, ha…</td><td>sono, sei, è…</td></tr>
+  <tr><td class="lab">participio</td><td>non cambia: <b class="end">-o</b></td><td>come il soggetto: <b class="end">-o -a -i -e</b></td></tr>
+  <tr><td class="lab">esempio</td><td><i>Ho visitat<span class="end">o</span> un museo.</i></td><td><i>Chloe è andat<span class="end">a</span> a Roma.</i></td></tr>
+  </tbody></table>
   <p class="rule">Con i verbi di movimento e di cambiamento (andare, venire, partire, restare…) usiamo <b>essere</b>.</p>
  </div>
 </section>
@@ -324,8 +347,11 @@ function render(slide){
 function finish(){
  const n=S.list.filter(i=>S.ans[i]&&S.ans[i].good).length,t=S.list.length;
  const msg=n===t?'Tutto giusto! Sei prontissima/o per il prossimo viaggio 🇮🇹':n>=t/2?'Ottimo lavoro! Ancora un ripassino e sono tue 💛':'Ogni errore è una parola nuova in arrivo. Avanti così! 🌱';
- $('#qbox').innerHTML=`<div class="fin"><p class="prog">Hai finito!</p><p class="big">${n} / ${t}</p><p>${msg}</p><div class="col-btn"><button class="wb" id="retry">Riprova 🔁</button><a class="ob" href="${TIDY}" target="_blank" rel="noopener">Prenota la lezione di prova 💌</a></div></div>`;
- $('#retry').addEventListener('click',()=>$('#pop').classList.add('show'));
+ const cols=['#ff6630','#ffd75e','#3d73c7','#e8798a','#2f9e62'];
+ const conf=Array.from({length:26},(_,k)=>`<i style="left:${(k*37)%100}%;background:${cols[k%5]};animation-delay:${(k%7)*.08}s;--r:${(k*53)%360}deg;--x:${((k*29)%60)-30}px"></i>`).join('');
+ $('#qbox').innerHTML=`<div class="fin"><div class="conf">${conf}</div><p class="big">${n} / ${t}</p><p class="msg">${msg}</p><div class="col-btn">${n<t?'<button class="wb rw" id="retry">Riprova solo quelle sbagliate 🔁<small>scelta consigliata</small></button>':''}<button class="ob send${n===t?' main':''}" id="send">Mandalo a Irene 💌</button></div><a class="book" href="${TIDY}" target="_blank" rel="noopener">Vuoi il tuo Dopolezione? Prenota la prova gratuita →</a></div>`;
+ if($('#retry'))$('#retry').addEventListener('click',()=>$('#rw').click());
+ $('#send').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('sent'))return;b.classList.add('sent');b.textContent='Inviato! Irene lo riceve 💌';ding()});
 }
 $('#rc').addEventListener('click',()=>$('#pop').classList.remove('show'));
 $('#ra').addEventListener('click',()=>{S={i:0,ans:{},list:Q.map((_,i)=>i),fin:false};save();$('#pop').classList.remove('show');render(true)});

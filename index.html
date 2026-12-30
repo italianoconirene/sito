@@ -452,6 +452,18 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
 @keyframes stick{0%{opacity:0;scale:2.4;rotate:-25deg}60%{opacity:1;scale:.88;rotate:4deg}100%{opacity:1;scale:1;rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.gpanel>svg,.gpanel .fiocco{animation:none!important}.gpanel .fiocco{opacity:1}}
 </style>
+<style id="dl-video">
+.dlvid,.provami{display:none}
+@media(max-width:760px){
+ .dlvid{display:block;background:#ffd75e;border-radius:24px;padding:34px 0 0;overflow:hidden;height:440px;position:relative}
+ .dlvid .ph{width:232px;margin:0 auto;background:var(--ink);padding:9px 9px 0;border-radius:34px 34px 0 0;box-shadow:0 20px 40px -18px rgba(30,20,60,.5)}
+ .dlvid video{display:block;width:100%;aspect-ratio:340/700;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;background:#fff8ef}
+ .provami{display:flex;margin:18px auto 0;width:100%;justify-content:center;gap:8px}
+ #dopolezione .frame{display:none}
+ #dopolezione.live .frame{display:block}
+ #dopolezione.live .dlvid,#dopolezione.live .provami{display:none}
+}
+</style>
 </head>
 <body>
 <nav><div class="wrap nv">
@@ -588,6 +600,8 @@ nav.scrolled .brand{font-size:18px}nav.scrolled .logo img{width:44px;height:44px
    </ul>
   </div>
   <div>
+   <div class="dlvid" id="dlvid"><div class="ph"><video src="/img/dopolezione-video.mp4" poster="/img/dopolezione-video.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Il Dopolezione sul telefono: flash card, chatlog e quiz"></video></div></div>
+   <button type="button" class="btn provami" id="provami"><span lang="en">Try me!</span><span lang="it">Provami tu!</span> 👆</button>
    <div class="frame"><iframe id="dlframe" src="/dopolezione-demo.html" title="Il Dopolezione, an example" loading="lazy"></iframe></div>
   </div>
  </div>
@@ -782,6 +796,7 @@ const run=()=>{
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();})();
 </script>
 <script>(()=>{const g=document.querySelector('.gpanel');if(!g)return;const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){g.classList.add('gon');o.disconnect()}},{threshold:.5});o.observe(g)})()</script>
+<script>(()=>{const b=document.getElementById('provami');if(!b)return;b.addEventListener('click',()=>{const s=document.getElementById('dopolezione');s.classList.add('live');const f=document.getElementById('dlframe');f.loading='eager';f.closest('.frame').scrollIntoView({behavior:'smooth',block:'center'})})})()</script>
 </body>
 
 </html>
