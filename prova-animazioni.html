@@ -488,16 +488,13 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
 @media(max-width:700px){.nl.nlp{grid-template-columns:1fr}.nlpol{width:190px;justify-self:center}}
 </style>
 <style id="dl-video">
-.dlvid,.provami{display:none}
-@media(max-width:760px){
- .dlvid{display:block;background:#ffd75e;border-radius:24px;padding:34px 0 0;overflow:hidden;height:440px;position:relative}
- .dlvid .ph{width:232px;margin:0 auto;background:var(--ink);padding:9px 9px 0;border-radius:34px 34px 0 0;box-shadow:0 20px 40px -18px rgba(30,20,60,.5)}
- .dlvid video{display:block;width:100%;aspect-ratio:340/700;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;background:#fff8ef}
- .provami{display:flex;margin:18px auto 0;width:100%;justify-content:center;gap:8px}
- #dopolezione .frame{display:none}
- #dopolezione.live .frame{display:block}
- #dopolezione.live .dlvid,#dopolezione.live .provami{display:none}
-}
+.dlvid{background:#ffd75e;border-radius:24px;padding:40px 0 0;overflow:hidden;height:clamp(440px,48vw,560px);position:relative}
+.dlvid .ph{width:clamp(232px,23vw,290px);margin:0 auto;background:var(--ink);padding:9px 9px 0;border-radius:34px 34px 0 0;box-shadow:0 20px 40px -18px rgba(30,20,60,.5)}
+.dlvid video{display:block;width:100%;aspect-ratio:340/700;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;background:#fff8ef;pointer-events:none}
+.provami{display:flex;margin:18px auto 0;width:100%;max-width:420px;justify-content:center;gap:8px}
+#dopolezione .frame{display:none}
+#dopolezione.live .frame{display:block}
+#dopolezione.live .dlvid,#dopolezione.live .provami{display:none}
 </style>
 </head>
 <body>
@@ -644,7 +641,7 @@ html:not(.anim) .vmd,.vmap.in .vmd{stroke-dashoffset:0}
    </ul>
   </div>
   <div>
-   <div class="dlvid" id="dlvid"><div class="ph"><video src="/img/dopolezione-video.mp4" poster="/img/dopolezione-video.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Il Dopolezione sul telefono: flash card, chatlog e quiz"></video></div></div>
+   <div class="dlvid" id="dlvid"><div class="ph"><video src="/img/dopolezione-video.mp4?v=2" poster="/img/dopolezione-video.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Il Dopolezione sul telefono: flash card, chatlog e quiz"></video></div></div>
    <button type="button" class="btn provami" id="provami"><span lang="en">Try me!</span><span lang="it">Provami tu!</span> 👆</button>
    <div class="frame"><iframe id="dlframe" src="/dopolezione-demo.html" title="Il Dopolezione, an example" loading="lazy"></iframe></div>
   </div>
@@ -843,7 +840,13 @@ const run=()=>{
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();})();
 </script>
 <script>(()=>{const g=document.querySelector('.gpanel');if(!g)return;const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){g.classList.add('gon');o.disconnect()}},{threshold:.5});o.observe(g)})()</script>
-<script>(()=>{const b=document.getElementById('provami');if(!b)return;b.addEventListener('click',()=>{const s=document.getElementById('dopolezione');s.classList.add('live');const f=document.getElementById('dlframe');f.loading='eager';f.closest('.frame').scrollIntoView({behavior:'smooth',block:'center'})})})()</script>
+<script>(()=>{const s=document.getElementById('dopolezione'),b=document.getElementById('provami'),f=document.getElementById('dlframe'),v=document.querySelector('#dlvid video');if(!s||!b)return;
+const play=()=>{if(v&&v.paused&&!s.classList.contains('live')){const r=v.play();if(r&&r.catch)r.catch(()=>{})}};
+if(v){new IntersectionObserver(e=>{if(e[0].isIntersecting)play()}).observe(v);['touchstart','scroll','click'].forEach(t=>addEventListener(t,play,{passive:true}));v.addEventListener('pause',()=>setTimeout(play,300))}
+const live=()=>{if(!s.classList.contains('live')){s.classList.add('live');if(v)v.pause();f.loading='eager';const src=f.src;f.src=src}};
+b.addEventListener('click',()=>{live();f.closest('.frame').scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelectorAll('#dopolezione [data-go]').forEach(g=>g.addEventListener('click',()=>{if(s.classList.contains('live'))return;live();f.addEventListener('load',()=>{try{const t=f.contentDocument.querySelector('[data-v="'+g.dataset.go+'"]');if(t)t.click()}catch(e){}},{once:true})},true));
+})()</script>
 </body>
 
 </html>
